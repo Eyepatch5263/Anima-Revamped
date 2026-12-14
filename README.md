@@ -1,5 +1,17 @@
 # ANIMA — Narrative Anime & Manga Index
 
+![React 19](https://img.shields.io/badge/React-19-20232a?style=flat&logo=react&logoColor=61dafb)
+![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178c6?style=flat&logo=typescript&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-7-646cff?style=flat&logo=vite&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4-06b6d4?style=flat&logo=tailwindcss&logoColor=white)
+![Express](https://img.shields.io/badge/Express-API-11110f?style=flat&logo=express&logoColor=white)
+![tRPC](https://img.shields.io/badge/tRPC-v11-2596be?style=flat&logo=trpc&logoColor=white)
+![Qdrant](https://img.shields.io/badge/Qdrant-Vector_DB-f14337?style=flat)
+![Transformers.js](https://img.shields.io/badge/Transformers.js-GTE_Small-ffd21e?style=flat&logo=huggingface&logoColor=black)
+![WebLLM](https://img.shields.io/badge/WebLLM-Qwen2.5_3B-4f46e5?style=flat)
+![AniList](https://img.shields.io/badge/AniList-GraphQL-02a9ff?style=flat&logo=anilist&logoColor=white)
+![MangaDex](https://img.shields.io/badge/MangaDex-Reader-ff6740?style=flat)
+
 An editorial-grade anime and manga discovery, reading, and recommendation platform built with a **Midnight Editorial** aesthetic. Combines live **AniList** and **MangaDex** integrations with a **browser-native hybrid AI recommendation engine** and **2D latent vector atlas** backed by **Qdrant**.
 
 ## Features & Functionalities
