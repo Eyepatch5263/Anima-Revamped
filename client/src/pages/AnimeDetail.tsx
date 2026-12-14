@@ -107,7 +107,14 @@ export default function AnimeDetailPage() {
           <div className="detail-hero__layout">
             <div className="detail-hero__poster">{cover ? <img src={cover} alt={`Cover art for ${titleOf(anime)}`} /> : <div className="detail-hero__poster-fallback" />}</div>
             <div className="detail-hero__copy">
-              <p className="detail-hero__native">{anime.title.native}</p>
+              <p className="detail-hero__native">
+                {[
+                  anime.title.native,
+                  anime.title.english && anime.title.english !== titleOf(anime) ? anime.title.english : null,
+                ]
+                  .filter(Boolean)
+                  .join(" · ")}
+              </p>
               <h1>{titleOf(anime)}</h1>
               <div className="detail-hero__facts">
                 <span><b>{anime.averageScore ?? "—"}</b><small>index</small></span>
