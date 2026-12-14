@@ -95,7 +95,8 @@ pnpm install
 
 | Variable | Default | Description |
 | :--- | :--- | :--- |
-| `QDRANT_URL` | `http://localhost:6333` | Local or remote Qdrant endpoint |
+| `QDRANT_URL` | `http://localhost:6333` | Local or Qdrant Cloud endpoint URL |
+| `QDRANT_API_KEY` | *(empty)* | Qdrant Cloud API key (`api-key` header) |
 | `QDRANT_COLLECTION` | `anime-semantic-multivector-gte` | Target Qdrant multivector collection |
 | `PORT` | `5173` | Express + Vite server port |
 

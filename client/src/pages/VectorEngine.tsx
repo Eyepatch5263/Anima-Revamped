@@ -6,7 +6,6 @@ import {
   Copy,
   LoaderCircle,
   Search,
-  Terminal,
   X,
 } from "lucide-react";
 import { Link } from "wouter";
@@ -52,9 +51,6 @@ export default function VectorEnginePage() {
   const [stageMessage, setStageMessage] = useState<string>("Enter a query to run browser-native vector inference.");
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<OrchestratorResult | null>(null);
-  const [logs, setLogs] = useState<string[]>([]);
-  const [showConsole, setShowConsole] = useState(true);
-  const [copied, setCopied] = useState(false);
   const [showWebGpuModal, setShowWebGpuModal] = useState(false);
   const [copiedFlag, setCopiedFlag] = useState<string | null>(null);
 
@@ -79,7 +75,6 @@ export default function VectorEnginePage() {
       abortRef.current = controller;
 
       setError(null);
-      setLogs([`[${new Date().toLocaleTimeString()}] Starting pipeline for: "${text}"`]);
       setStage("classifying");
       try {
         const res = await runRecommendationPipeline(text, {
@@ -91,9 +86,6 @@ export default function VectorEnginePage() {
             setStage(nextStage);
             setStageMessage(message);
           },
-          onLog: (line) => {
-            setLogs((prev) => [...prev, `[${new Date().toLocaleTimeString()}] ${line}`]);
-          },
         });
         console.log("result", res);
         setResult(res);
@@ -101,13 +93,11 @@ export default function VectorEnginePage() {
         if (err instanceof DOMException && err.name === "AbortError") {
           setStage("idle");
           setStageMessage("Search cancelled.");
-          setLogs((prev) => [...prev, `[${new Date().toLocaleTimeString()}] [Cancelled]`]);
           return;
         }
         const msg = err instanceof Error ? err.message : "Recommendation pipeline failed.";
         setStage("error");
         setError(msg);
-        setLogs((prev) => [...prev, `[${new Date().toLocaleTimeString()}] [Error] ${msg}`]);
       }
     },
     [useWebLlm, useCrossEncoder, includeAdult],
@@ -254,42 +244,9 @@ export default function VectorEnginePage() {
                   <span>RERANK: <b>{result.timingsMs.rerank}ms</b></span>
                 </>
               )}
-              <button
-                type="button"
-                onClick={() => setShowConsole((v) => !v)}
-                style={showConsole ? { borderColor: "var(--signal)", color: "var(--paper)" } : undefined}
-              >
-                <Terminal size={12} /> Console ({logs.length})
-              </button>
             </div>
           </div>
         </section>
-
-        {showConsole && (
-          <section className="rec-console" aria-label="Pipeline execution console">
-            <div className="rec-console__head">
-              <span><Terminal size={13} /> EXECUTION CONSOLE</span>
-              <div>
-                {result && (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      navigator.clipboard?.writeText(JSON.stringify(result, null, 2));
-                      setCopied(true);
-                      setTimeout(() => setCopied(false), 1500);
-                    }}
-                  >
-                    <Copy size={12} /> {copied ? "Copied JSON" : "Copy JSON"}
-                  </button>
-                )}
-                <button type="button" onClick={() => setLogs([])}>Clear</button>
-              </div>
-            </div>
-            <pre className="rec-console__body">
-              {logs.length ? logs.join("\n") : "// Waiting for query execution..."}
-            </pre>
-          </section>
-        )}
 
         {error && (
           <div className="data-message data-message--error rec-error">

@@ -462,11 +462,6 @@ export default function DiscoverPage() {
                             Every point in this constellation is an anime embedding projected from your Qdrant collection. Hover any coordinate to inspect its metadata, or click a node to trace its nearest semantic neighbors.
                         </p>
                     </div>
-                    <div className="discover-telemetry">
-                        <div><span>COLLECTION</span><b>{data?.collection || "anime-semantic-multivector-gte"}</b></div>
-                        <div><span>INDEXED VECTORS</span><b>{data ? data.totalPoints.toLocaleString() : "—"}</b></div>
-                        <div><span>DIMENSIONS</span><b>{data ? `${data.vectorDimensions}D` : "—"}</b></div>
-                    </div>
                 </section>
 
                 <section className="discover-controls" aria-label="Filter and search vector space">
