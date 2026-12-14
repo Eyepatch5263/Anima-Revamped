@@ -6,8 +6,7 @@ An editorial-grade anime and manga discovery, reading, and recommendation platfo
 
 ## Demo
 
-<video src="client/public/anima.mp4" controls width="100%"></video>
-
+/home/eyepatch/Documents/anima-redesign-local/client/public/anima.mp4
 [Watch demo video](client/public/anima.mp4)
 
 ---
