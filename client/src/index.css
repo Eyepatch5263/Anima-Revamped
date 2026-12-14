@@ -270,9 +270,12 @@
   .data-message--empty { max-width: 38rem; }
 
   .feature-section { border-top: 1px solid var(--rule); display: grid; grid-template-columns: minmax(250px, 0.95fr) minmax(320px, 1.25fr) minmax(200px, 0.55fr); margin: clamp(2rem, 6vw, 6rem) clamp(1rem, 6vw, 8rem) 0; }
-  .feature-art { min-height: 530px; overflow: hidden; position: relative; }
-  .feature-art::after { background: linear-gradient(90deg, transparent, rgb(17 17 15 / 60%)); content: ""; inset: 0; position: absolute; }
-  .feature-art img { height: 100%; object-fit: cover; width: 100%; }
+  .feature-art { background: #141311; min-height: 530px; overflow: hidden; position: relative; }
+  .feature-art::after { background: linear-gradient(90deg, transparent, rgb(17 17 15 / 60%)); content: ""; inset: 0; pointer-events: none; position: absolute; }
+  .feature-art img, .feature-vector-svg { display: block; height: 100%; object-fit: cover; width: 100%; }
+  .feature-vector-line { animation: signalFlow 14s linear infinite; }
+  .feature-vector-pulse { animation: signalBeacon 3.4s ease-in-out infinite; transform-origin: 215px 248px; }
+  @media (prefers-reduced-motion: reduce) { .feature-vector-line, .feature-vector-pulse { animation: none; } }
   .feature-art__mark { align-items: center; background: var(--signal); bottom: 0; color: #23120e; display: flex; justify-content: center; padding: 0.8rem 1rem; position: absolute; right: 0; z-index: 2; }
   .feature-art__badge { align-items: center; background: rgb(27 17 14 / 85%); border: 1px solid var(--rule); bottom: 1rem; color: #ded5c9; display: flex; gap: 0.6rem; left: 1rem; padding: 0.35rem 0.75rem; position: absolute; z-index: 2; }
   .feature-art__badge span { color: var(--signal); font-family: "DM Serif Display", Georgia, serif; font-size: 1rem; }
@@ -699,9 +702,14 @@
   .discovery-collections__masthead { align-items: center; border-bottom: 1px solid var(--rule); display: grid; gap: clamp(2rem, 5vw, 5rem); grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); padding: clamp(3.5rem, 6vw, 5.5rem) 0; position: relative; }
   .discovery-collections__masthead::before { color: var(--signal); content: "04—07 / THE WIDER INDEX"; font-size: 0.59rem; font-weight: 800; left: 0; letter-spacing: 0.14em; position: absolute; top: 1.25rem; }
   
-  .masthead-art { aspect-ratio: 1.2; border: 1px solid rgb(241 238 231 / 20%); margin-top: 1.5rem; overflow: hidden; position: relative; }
-  .masthead-art img { height: 100%; object-fit: cover; transition: transform 500ms cubic-bezier(0.23, 1, 0.32, 1); width: 100%; }
-  .masthead-art:hover img { transform: scale(1.04); }
+  .masthead-art { aspect-ratio: 1.2; background: #141311; border: 1px solid rgb(241 238 231 / 20%); margin-top: 1.5rem; overflow: hidden; position: relative; }
+  .masthead-art img, .masthead-signal-svg { display: block; height: 100%; object-fit: cover; transition: transform 500ms cubic-bezier(0.23, 1, 0.32, 1); width: 100%; }
+  .masthead-art:hover img, .masthead-art:hover .masthead-signal-svg { transform: scale(1.02); }
+  .masthead-signal-path { animation: signalFlow 16s linear infinite; }
+  .masthead-signal-pulse { animation: signalBeacon 3.4s ease-in-out infinite; transform-origin: 136px 250px; }
+  @keyframes signalFlow { to { stroke-dashoffset: -120; } }
+  @keyframes signalBeacon { 0%, 100% { opacity: 0.75; transform: scale(1); } 50% { opacity: 0.2; transform: scale(1.45); } }
+  @media (prefers-reduced-motion: reduce) { .masthead-signal-path, .masthead-signal-pulse { animation: none; } }
   .masthead-art__veil { background: linear-gradient(0deg, rgb(17 16 13 / 80%), transparent 50%); inset: 0; position: absolute; }
   .masthead-art__badge { align-items: center; background: rgb(241 67 55 / 90%); bottom: 1rem; color: #1b110e; display: flex; gap: 0.6rem; left: 1rem; padding: 0.35rem 0.75rem; position: absolute; }
   .masthead-art__badge span { font-family: "DM Serif Display", Georgia, serif; font-size: 1rem; letter-spacing: -0.05em; }

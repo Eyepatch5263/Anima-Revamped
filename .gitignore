@@ -59,6 +59,10 @@ jspm_packages/
 # TypeScript cache
 *.tsbuildinfo
 
+# Qdrant snapshots
+qdrant-snapshots/
+*.snapshot
+
 # Optional npm cache directory
 .npm
 

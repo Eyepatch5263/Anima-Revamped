@@ -45,7 +45,7 @@ export function preferredTitle(value: unknown): string {
 function relation(resource: MangaResource, kind: string) { return (resource.relationships || []).filter((item) => item.type === kind); }
 function coverFor(resource: MangaResource) {
   const filename = stringValue(relation(resource, "cover_art")[0]?.attributes?.fileName);
-  return filename ? `https://uploads.mangadex.org/covers/${resource.id}/${encodeURIComponent(filename)}.256.jpg` : null;
+  return filename ? `/api/mangadex/cover/${resource.id}/${encodeURIComponent(filename)}` : null;
 }
 function tagsFor(resource: MangaResource) { return (resource.attributes?.tags as unknown[] || []).map((tag) => preferredTitle(record(tag).attributes && record(record(tag).attributes).name)).filter(Boolean).slice(0, 5); }
 function descriptionFor(resource: MangaResource) { return preferredTitle(resource.attributes?.description); }

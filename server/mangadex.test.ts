@@ -5,7 +5,7 @@ describe("MangaDex normalization", () => {
   it("selects a readable title and resolves an included cover record", () => {
     const manga = normalizeManga({ id: "manga-id", attributes: { title: { "ja-ro": "Ore dake Level Up na Ken", en: "Solo Leveling" }, description: { en: "A hunter levels up." }, status: "ongoing", year: 2018, tags: [{ attributes: { name: { en: "Action" } } }], contentRating: "safe" }, relationships: [{ type: "cover_art", attributes: { fileName: "cover.png" } }] });
     expect(manga.title).toBe("Solo Leveling");
-    expect(manga.coverUrl).toBe("https://uploads.mangadex.org/covers/manga-id/cover.png.256.jpg");
+    expect(manga.coverUrl).toBe("/api/mangadex/cover/manga-id/cover.png");
     expect(manga.tags).toEqual(["Action"]);
   });
 

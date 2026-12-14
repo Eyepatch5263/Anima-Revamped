@@ -11,16 +11,16 @@ import {
   CircleAlert,
   Clock3,
   Compass,
-  LoaderCircle,
   Menu,
   Play,
   Search,
-  Sparkles,
   X,
 } from "lucide-react";
 import { toast } from "sonner";
 import { Link, useLocation } from "wouter";
 import { COLLECTIONS, type CollectionKey, type CollectionPreviewState, useHomepageCollections } from "@/hooks/useAnimeCollections";
+import { ArchiveSignalVector } from "@/components/ArchiveSignalVector";
+import { SemanticVectorIllustration } from "@/components/SemanticVectorIllustration";
 import { type Anime, useTrendingAnime } from "@/hooks/useTrendingAnime";
 import { useMangaFavorites } from "@/hooks/useMangaFavorites";
 import { useMangaDexContinueReading } from "@/hooks/useMangaDexContinueReading";
@@ -30,8 +30,6 @@ import { trpc } from "@/lib/trpc";
 const HERO_ART = "/anima-midnight-hero_8078e0a3.jpg";
 const PAPER_TEXTURE = "/anima-paper-texture_044607fc.jpg";
 const BRAND_MARK = "/anima-brand-mark_e15d6eac.png";
-const READING_ROOM = "/anima-reading-room_790c079a.jpg";
-const ARCHIVE_BANNER = "/anima-archive-banner.png";
 
 function titleOf(anime: Anime) {
   return anime.title.userPreferred || anime.title.english || anime.title.romaji || "Untitled story";
@@ -236,8 +234,7 @@ function SemanticRecommendationEngine({ allAnime }: { allAnime: Anime[] }) {
   return (
     <section id="semantic-engine" className="feature-section" aria-label="AI Semantic Recommendation Engine">
       <div className="feature-art">
-        <img src={READING_ROOM} alt="Illustrated AI neural reading room" />
-        <span className="feature-art__mark"><Sparkles size={32} /></span>
+        <SemanticVectorIllustration />
         <div className="feature-art__badge">
           <span>08</span>
           <b>AI VECTOR ENGINE</b>
@@ -251,7 +248,6 @@ function SemanticRecommendationEngine({ allAnime }: { allAnime: Anime[] }) {
         
         <form onSubmit={handleSubmit} className="semantic-prompt-box">
           <div className="semantic-prompt-input-wrapper">
-            <Sparkles size={16} className="semantic-prompt-icon" />
             <input
               type="text"
               value={promptText}
@@ -284,7 +280,6 @@ function SemanticRecommendationEngine({ allAnime }: { allAnime: Anime[] }) {
         {matchedAnime.length > 0 && (
           <div className="semantic-results">
             <div className="semantic-results__header">
-              <Sparkles size={14} />
               <span>Vector Matches for <b>“{activePreset || promptText}”</b></span>
             </div>
             <div className="semantic-results__grid">
@@ -338,7 +333,6 @@ export default function Home() {
 
   const featured = anime[0];
   const heroPosters = anime.slice(0, 3);
-  const genres = Array.from(new Set(anime.flatMap((item) => item.genres || []).filter(Boolean))).slice(0, 8) as string[];
   const continuingAnime = useMemo(() => watchlistItems.filter((item) => item.status === "WATCHING").sort((first, second) => second.lastActivityAt - first.lastActivityAt), [watchlistItems]);
   const recentlyCompletedAnime = useMemo(() => {
     const cutoff = Date.now() - 7 * 24 * 60 * 60 * 1000;
@@ -347,7 +341,7 @@ export default function Home() {
   const homepageCollections = useHomepageCollections(6);
 
   const scrollToTrending = () => document.getElementById("trending")?.scrollIntoView({ behavior: "smooth" });
-  const comingSoon = (feature: string) => toast(`${feature} is next in the Anima index.`, { icon: <Sparkles size={16} /> });
+  const comingSoon = (feature: string) => toast(`${feature} is next in the Anima index.`);
 
   return (
     <div className="anima-page" style={{ "--paper-texture": `url(${PAPER_TEXTURE})` } as React.CSSProperties}>
@@ -484,7 +478,7 @@ export default function Home() {
         <section className="discovery-collections" aria-label="More ways to enter the Anima archive">
           <div className="discovery-collections__masthead">
             <div className="masthead-art">
-              <img src={ARCHIVE_BANNER} alt="Floating manga pages and anime landscape under starry sky" />
+              <ArchiveSignalVector />
               <div className="masthead-art__veil" />
               <div className="masthead-art__badge">
                 <span>04—07</span>

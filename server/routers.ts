@@ -28,12 +28,6 @@ export const appRouter = router({
     manifest: publicProcedure.input(z.object({ chapterId: mangaDexId, quality: z.enum(["data", "data-saver"]) })).query(({ input }) => getMangaDexManifest(input.chapterId, input.quality)),
   }),
 
-  // TODO: add feature routers here, e.g.
-  // todo: router({
-  //   list: protectedProcedure.query(({ ctx }) =>
-  //     db.getUserTodos(ctx.user.id)
-  //   ),
-  // }),
 });
 
 export type AppRouter = typeof appRouter;
