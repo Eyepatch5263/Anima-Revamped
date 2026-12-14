@@ -1,24 +1,75 @@
 # ANIMA — Narrative Anime & Manga Index
 
-A refined, editorial-grade anime and manga discovery platform. Built with a "Midnight Editorial" aesthetic that treats poster artwork, live signals, and reading desks with print-like typography and layout precision.
+An editorial-grade anime and manga discovery, reading, and recommendation platform built with a **Midnight Editorial** aesthetic. Combines live **AniList** and **MangaDex** integrations with a **browser-native hybrid AI recommendation engine** and **2D latent vector atlas** backed by **Qdrant**.
 
 ---
 
-## Features
+## Features & Functionalities
 
-- **Live Signal Index**: Real-time anime discovery powered by AniList API (Trending, Popular This Season, All-Time Popular, Top 100).
-- **MangaDex Reading Room**: Integrated manga reader featuring multi-chapter search, image proxying, quality options (`data-saver` / `data`), and automatic reading progress tracking.
-- **Personal Desk & Library**: Local shelf for tracking active anime watch status, recently completed titles, and current reading chapters.
-- **Responsive "Midnight Editorial" UI**: Fluid CSS grid layouts with zero visual overlaps across desktop, tablet, and mobile viewports.
+### 1. Anime Search, Discovery & Collections (`/`, `/collection/:collection`, `/anime/:id`)
+- **Live AniList Index**: Fetches real-time trending anime, instant title/genre search, and four curated archive rails (**04 Seasonal**, **05 Upcoming**, **06 Popular**, **07 Top Rated**) with dedicated collection views (`/collection/seasonal`, `/collection/upcoming`, `/collection/popular`, `/collection/top`).
+- **Anime Detail Files (`/anime/:id`)**: Full synopsis, studio/format/episode/score metadata, embedded YouTube trailers, related works rail, AniList community recommendations, and direct watchlist controls.
+
+### 2. Manga Search & Print Archive (`/manga`, `/manga/:id`)
+- **AniList Manga Catalog (`/manga`)**: Live search and multi-facet filtering by **Genre**, **Release Year**, **Publication Status** (`Releasing`, `Finished`, `Not yet released`, `Hiatus`, `Cancelled`), and **Format** (`Manga`, `Light Novel`, `Novel`, `One-shot`), with paginated loading.
+- **Manga Detail Files (`/manga/:id`)**: Chapter/volume counts, genres, synopsis, related works, and one-click favorite saving.
+
+### 3. MangaDex Reading Room (`/reader`)
+- **Catalog Search & Chapter Ledger**: Search MangaDex titles (filtered to safe/suggestive records with English chapters) and browse/filter the full numerically ordered chapter list.
+- **Proxied Image Delivery**: Server-side proxies (`/api/mangadex/cover/:mangaId/:filename` and `/api/mangadex/page/:chapterId/:pageIndex`) handle MangaDex headers and cover fallbacks cleanly.
+- **Reader Controls**: Switch between `Data saver` and `Original` image quality, step through chapters with Previous/Next controls, and automatically resume from your last read chapter on the Home **Return to the page** desk.
+
+### 4. Personal Watchlist & Reading Library (`/library`, `/watchlist`, `/manga/favorites`)
+- **Watchlist & Episode Tracking (`/watchlist`)**: Maintain anime status (`Watching`, `Plan to watch`, `Completed`) and track episode progress locally in the browser.
+- **Manga Favorites (`/manga/favorites`)**: Dedicated shelf for saved print titles.
+- **Unified Library (`/library`)**: Combines saved anime and favorite manga in one filterable ledger (filter by medium `All / Anime / Manga`, anime watch status, and sort by `Recently saved`, `Title A–Z`, or `AniList index`).
+
+### 5. Browser-Native AI Recommendation Engine (`/recommendations`, `/vector-engine`)
+- **Query Complexity Routing (`isSimpleQuery`)**: Simple keyword/genre queries skip the LLM and embed directly; complex multi-clause queries decompose into 8 semantic dimensions (`strict_relationships`, `core_concepts`, `character_archetypes`, `conflict_types`, `power_systems`, `strategic_elements`, `philosophical_elements`, `world_elements`).
+- **In-Browser Workers**:
+  - **LLM Worker**: `Qwen2.5-3B-Instruct-q4f16_1-MLC` via WebLLM (WebGPU) with deterministic rule-based fallback.
+  - **Embedding Worker**: `Xenova/gte-small` (384D, mean pooling, L2-normalized) via Transformers.js (WebGPU / ONNX WASM).
+  - **Reranker Worker**: `Xenova/ms-marco-MiniLM-L-6-v2` cross-encoder (`x^0.3` calibrated) + genre/tag Jaccard MMR (`lambda = 0.85`) to produce the **Top 16** results.
+- **Backend Qdrant Retrieval (`POST /api/recommendations`)**: Qdrant batch search + exact missing-vector cosine completion, Reciprocal Rank Fusion (RRF), native `is_adult` / `Hentai` filtering (controlled by the **Adult 18+** switch), popularity log-scaling, and `start_year` recency boosting.
+- **Execution Console & WebGPU Setup Modal**: Live stage-by-stage log stream, JSON export, and 1-click copy modal for Linux Chrome WebGPU flags.
+
+### 6. Latent Vector Atlas (`/discover`)
+- **Interactive 2D Embedding Space**: Projects all `14,321` vectors from Qdrant (`anime-semantic-multivector-gte`) to 2D via PCA on a high-DPI HTML5 canvas (`/api/qdrant/points`).
+- **Explore & Inspect**: Smooth drag-to-pan, cursor-centered scroll-wheel zoom, title/genre/studio search, genre cluster highlighting, floating hover metadata cards, and click-to-trace nearest semantic neighbors.
 
 ---
 
-## 🛠 Tech Stack
+## Recommendation Pipeline Architecture
 
-- **Frontend**: React 19, Vite, Tailwind CSS v4, Framer Motion, Wouter, Lucide React
-- **Backend & API**: Express, tRPC v11, Zod, TanStack React Query
-- **Data Integrations**: AniList GraphQL API, MangaDex API
-- **Tooling & Runtime**: Node.js, `tsx`, TypeScript
+![Recommendation Pipeline Architecture](docs/architecture-diagram.svg)
+
+---
+
+## Route Map
+
+| Route | Purpose |
+| :--- | :--- |
+| `/` | Home editorial index, AniList trending search, continue desks, and collection rails |
+| `/collection/:collection` | Full paginated AniList collection (`seasonal`, `upcoming`, `popular`, `top`) |
+| `/anime/:id` | Anime detail page, trailer, relations, and watchlist controls |
+| `/manga` | Filterable AniList manga & light novel archive |
+| `/manga/:id` | Manga detail page and favorite toggle |
+| `/reader` | MangaDex search, chapter ledger, and page-by-page reading room |
+| `/library` | Unified personal anime + manga library |
+| `/watchlist` | Dedicated anime watchlist & episode tracker |
+| `/manga/favorites` | Dedicated favorite manga shelf |
+| `/recommendations` | Browser-native AI anime recommendation engine + Execution Console |
+| `/discover` | 2D PCA Qdrant embedding-space explorer |
+
+---
+
+## Tech Stack
+
+- **Frontend**: React 19, Vite 7, Tailwind CSS v4, Wouter, Lucide React
+- **Browser AI**: `@huggingface/transformers` (`Xenova/gte-small`, `Xenova/ms-marco-MiniLM-L-6-v2`), `@mlc-ai/web-llm` (`Qwen2.5-3B-Instruct-q4f16_1-MLC`)
+- **Backend**: Express, tRPC v11, Zod, Drizzle ORM (`mysql2`)
+- **Vector DB & APIs**: Qdrant (`anime-semantic-multivector-gte`), AniList GraphQL API, MangaDex API
+- **Testing & Tooling**: TypeScript, Vitest, `tsx`, pnpm
 
 ---
 
@@ -28,26 +79,23 @@ A refined, editorial-grade anime and manga discovery platform. Built with a "Mid
 
 ```bash
 pnpm install
-# or
-npm install
 ```
 
-### 2. Start Development Server
+### 2. Environment Variables (Optional)
+
+| Variable | Default | Description |
+| :--- | :--- | :--- |
+| `QDRANT_URL` | `http://localhost:6333` | Local or remote Qdrant endpoint |
+| `QDRANT_COLLECTION` | `anime-semantic-multivector-gte` | Target Qdrant multivector collection |
+| `PORT` | `5173` | Express + Vite server port |
+
+### 3. Run & Verify
 
 ```bash
-npm run dev
+npm run dev      # Start Express + Vite dev server
+npm run check    # TypeScript type check (tsc --noEmit)
+npm test         # Run Vitest unit tests
+npm run build    # Build production client bundle
 ```
 
-The application runs at [http://localhost:5173](http://localhost:5173) (Express backend with embedded Vite dev server and tRPC endpoint at `/api/trpc`).
-
----
-
-## Scripts
-
-| Command | Description |
-| :--- | :--- |
-| `npm run dev` | Start full-stack dev server (Express + tRPC + Vite) |
-| `npm run build` | Build production client bundle |
-| `npm run start` | Run production node server |
-| `npm run check` | Type-check TypeScript |
-| `npm run test` | Run test suite with Vitest |
+> **Note (Linux Chrome/Chromium):** To enable `Qwen2.5-3B` WebLLM acceleration, enable `chrome://flags/#enable-unsafe-webgpu` and `chrome://flags/#enable-vulkan` and relaunch the browser. Without WebGPU, embeddings and cross-encoder reranking run on ONNX WASM with rule-based query decomposition.

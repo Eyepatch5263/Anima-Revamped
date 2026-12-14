@@ -1,0 +1,184 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 966.7679166666665 2349.0040000000004" width="966.7679166666665" height="2349.0040000000004" style="--bg:#18181B;--fg:#F4F4F5;--line:#71717A;--muted:#A1A1AA;--surface:#27272A;--border:#3F3F46;background:var(--bg)">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap');
+  text { font-family: 'Inter', system-ui, sans-serif; }
+  svg {
+    /* Derived from --bg and --fg (overridable via --line, --accent, etc.) */
+    --_text:          var(--fg);
+    --_text-sec:      var(--muted, color-mix(in srgb, var(--fg) 60%, var(--bg)));
+    --_text-muted:    var(--muted, color-mix(in srgb, var(--fg) 40%, var(--bg)));
+    --_text-faint:    color-mix(in srgb, var(--fg) 25%, var(--bg));
+    --_line:          var(--line, color-mix(in srgb, var(--fg) 50%, var(--bg)));
+    --_arrow:         var(--accent, color-mix(in srgb, var(--fg) 85%, var(--bg)));
+    --_node-fill:     var(--surface, color-mix(in srgb, var(--fg) 3%, var(--bg)));
+    --_node-stroke:   var(--border, color-mix(in srgb, var(--fg) 20%, var(--bg)));
+    --_group-fill:    var(--bg);
+    --_group-hdr:     color-mix(in srgb, var(--fg) 5%, var(--bg));
+    --_inner-stroke:  color-mix(in srgb, var(--fg) 12%, var(--bg));
+    --_key-badge:     color-mix(in srgb, var(--fg) 10%, var(--bg));
+  }
+</style>
+<defs>
+  <marker id="arrowhead" markerWidth="8" markerHeight="5" refX="7" refY="2.5" orient="auto">
+    <polygon points="0 0, 8 2.5, 0 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+  <marker id="arrowhead-start" markerWidth="8" markerHeight="5" refX="1" refY="2.5" orient="auto-start-reverse">
+    <polygon points="8 0, 0 2.5, 8 5" fill="var(--_arrow)" stroke="var(--_arrow)" stroke-width="0.75" stroke-linejoin="round" />
+  </marker>
+</defs>
+<polyline class="edge" data-from="UI" data-to="Orch" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="User Query + Switches" points="312.8474166666666,76.9 312.84741666666656,193.2" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Orch" data-to="GPU" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="1. Check WebGPU / WASM" points="276.5862499999999,230.10000000000002 276.5862499999999,517.2900000000001 189.50816666666657,517.2900000000001 189.50816666666657,597.59" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Orch" data-to="Cls" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="2. Classify Complexity" points="349.1085833333332,230.10000000000002 349.1085833333332,266.1 436.18666666666655,266.1 436.18666666666655,346.40000000000003" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Cls" data-to="Direct" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Simple Query (&lt;=3 content words / keywords)" points="400.9134999999999,383.3 400.9134999999999,670.49 168.41999999999996,670.49 168.41999999999996,750.79" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Cls" data-to="LLMGate" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Complex Query" points="471.4598333333332,383.3 471.4598333333332,419.30000000000007 575.3441666666665,419.30000000000007 575.3441666666665,499.6000000000001" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="LLMGate" data-to="W1" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Yes" points="534.7124999999999,702.7583333333334 534.7124999999999,755.39 386.42641666666657,755.39 386.42641666666657,847.6899999999999" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="LLMGate" data-to="Rules" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="No / Fallback" points="615.9758333333332,702.7583333333334 615.9758333333332,779.39 764.2619166666666,779.39 764.2619166666666,847.6899999999999" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Direct" data-to="Sched" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="168.41999999999996,787.6899999999999 168.41999999999996,976.8899999999999 351.71337499999987,976.8899999999999 351.71337499999987,988.8899999999999" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="W1" data-to="Sched" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="8 Semantic Fields + Normalized Weights" points="386.42641666666657,884.5899999999999 386.42641666666657,976.8899999999999 428.33512499999983,976.8899999999999 428.33512499999983,988.8899999999999" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Rules" data-to="Sched" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="8 Semantic Fields + Normalized Weights" points="764.2619166666666,884.5899999999999 764.2619166666666,976.8899999999999 504.95687499999985,976.8899999999999 504.95687499999985,988.8899999999999" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Sched" data-to="W2" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Sequential GPU/WASM Execution" points="428.33512499999983,1025.79 428.33512499999983,1142.09" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="W2" data-to="API" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Query Embeddings (mean pooling + L2 norm)" points="428.33512499999983,1178.99 428.33512499999983,1295.29" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="API" data-to="Qdrant" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Batch Search (limit 250/vector) + is_adult filter" points="428.33512499999983,1332.19 428.3351249999999,1448.49" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Qdrant" data-to="Top50" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Missing Vector Completion + RRF + Recency/Popularity" points="428.3351249999999,1499.39 428.33512499999983,1615.69" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="Top50" data-to="CEGate" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="428.33512499999983,1652.5900000000001 428.33512499999983,1700.5900000000001" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="CEGate" data-to="W3" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Yes" points="392.1494583333332,1881.5183333333334 392.1494583333332,1953.7040000000002 318.1849999999999,1953.7040000000002 318.1849999999999,2034.0040000000001" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="W3" data-to="MMR" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Calibrated CE (x^0.3) * 0.3 + VectorSim * 0.7" points="318.1849999999999,2070.904 318.1849999999999,2175.204 392.1494583333332,2175.204 392.1494583333332,2187.204" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="CEGate" data-to="MMR" data-style="solid" data-arrow-start="false" data-arrow-end="true" data-label="Off / Fallback" points="464.5207916666665,1881.5183333333334 464.5207916666665,2022.0040000000001 594.8199999999999,2022.0040000000001 594.8199999999999,2175.204 497.2757916666665,2175.204 497.2757916666665,2187.204" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<polyline class="edge" data-from="MMR" data-to="Top16" data-style="solid" data-arrow-start="false" data-arrow-end="true" points="444.7126249999999,2224.1040000000003 444.71262499999983,2272.1040000000003" fill="none" stroke="var(--_line)" stroke-width="1" marker-end="url(#arrowhead)" />
+<g class="edge-label" data-from="UI" data-to="Orch" data-label="User Query + Switches">
+  <rect x="249.8474166666666" y="119.9" width="125.16400000000003" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="312.4294166666666" y="135.05" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">User Query + Switches</text>
+</g>
+<g class="edge-label" data-from="Orch" data-to="GPU" data-label="1. Check WebGPU / WASM">
+  <rect x="120.50816666666657" y="524.2900000000001" width="137.63799999999998" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="189.32716666666656" y="539.44" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">1. Check WebGPU / WASM</text>
+</g>
+<g class="edge-label" data-from="Orch" data-to="Cls" data-label="2. Classify Complexity">
+  <rect x="376.68666666666655" y="273.1" width="118.63000000000001" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="436.00166666666655" y="288.25" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">2. Classify Complexity</text>
+</g>
+<g class="edge-label" data-from="Cls" data-to="Direct" data-label="Simple Query (&lt;=3 content words / keywords)">
+  <rect x="54.41999999999996" y="677.49" width="227.332" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="168.08599999999996" y="692.64" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Simple Query (&lt;=3 content words / keywords)</text>
+</g>
+<g class="edge-label" data-from="Cls" data-to="LLMGate" data-label="Complex Query">
+  <rect x="530.3441666666665" y="426.30000000000007" width="89.52400000000003" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="575.1061666666666" y="441.45000000000005" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Complex Query</text>
+</g>
+<g class="edge-label" data-from="LLMGate" data-to="W1" data-label="Yes">
+  <rect x="367.92641666666657" y="762.39" width="36.658" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="386.2554166666666" y="777.54" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Yes</text>
+</g>
+<g class="edge-label" data-from="LLMGate" data-to="Rules" data-label="No / Fallback">
+  <rect x="724.7619166666666" y="786.39" width="78.83200000000001" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="764.1779166666666" y="801.54" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">No / Fallback</text>
+</g>
+<g class="edge-label" data-from="W1" data-to="Sched" data-label="8 Semantic Fields + Normalized Weights">
+  <rect x="285.42641666666657" y="915.5899999999999" width="201.79" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="386.32141666666655" y="930.7399999999999" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">8 Semantic Fields + Normalized Weights</text>
+</g>
+<g class="edge-label" data-from="Rules" data-to="Sched" data-label="8 Semantic Fields + Normalized Weights">
+  <rect x="663.2619166666666" y="939.5899999999999" width="201.79" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="764.1569166666666" y="954.7399999999999" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">8 Semantic Fields + Normalized Weights</text>
+</g>
+<g class="edge-label" data-from="Sched" data-to="W2" data-label="Sequential GPU/WASM Execution">
+  <rect x="340.33512499999983" y="1068.79" width="175.05999999999997" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="427.8651249999998" y="1083.94" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Sequential GPU/WASM Execution</text>
+</g>
+<g class="edge-label" data-from="W2" data-to="API" data-label="Query Embeddings (mean pooling + L2 norm)">
+  <rect x="315.83512499999983" y="1221.99" width="224.362" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="428.0161249999998" y="1237.14" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Query Embeddings (mean pooling + L2 norm)</text>
+</g>
+<g class="edge-label" data-from="API" data-to="Qdrant" data-label="Batch Search (limit 250/vector) + is_adult filter">
+  <rect x="313.83512499999983" y="1375.19" width="228.51999999999998" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="428.0951249999998" y="1390.3400000000001" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Batch Search (limit 250/vector) + is_adult filter</text>
+</g>
+<g class="edge-label" data-from="Qdrant" data-to="Top50" data-label="Missing Vector Completion + RRF + Recency/Popularity">
+  <rect x="289.83512499999983" y="1542.39" width="276.63399999999996" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="428.15212499999984" y="1557.5400000000002" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Missing Vector Completion + RRF + Recency/Popularity</text>
+</g>
+<g class="edge-label" data-from="CEGate" data-to="W3" data-label="Yes">
+  <rect x="299.6849999999999" y="1960.7040000000002" width="36.658" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="318.0139999999999" y="1975.8540000000003" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Yes</text>
+</g>
+<g class="edge-label" data-from="W3" data-to="MMR" data-label="Calibrated CE (x^0.3) * 0.3 + VectorSim * 0.7">
+  <rect x="207.1849999999999" y="2113.904" width="221.98600000000002" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="318.1779999999999" y="2129.054" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Calibrated CE (x^0.3) * 0.3 + VectorSim * 0.7</text>
+</g>
+<g class="edge-label" data-from="CEGate" data-to="MMR" data-label="Off / Fallback">
+  <rect x="555.8199999999999" y="2113.904" width="77.644" height="30.3" rx="2" ry="2" fill="var(--bg)" stroke="var(--_inner-stroke)" stroke-width="1" />
+  <text x="594.6419999999999" y="2129.054" text-anchor="middle" font-size="11" font-weight="400" fill="var(--_text-sec)" dy="3.8499999999999996">Off / Fallback</text>
+</g>
+<g class="node" data-id="UI" data-label="UI Layer: /recommendations (VectorEngine.tsx)" data-shape="rectangle">
+  <rect x="154.04641666666666" y="40" width="317.60199999999986" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="312.8474166666666" y="58.45" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">UI Layer: /recommendations (VectorEngine.tsx)</text>
+</g>
+<g class="node" data-id="Orch" data-label="Orchestrator (orchestrator.ts)" data-shape="rectangle">
+  <rect x="204.0639166666666" y="193.2" width="217.56699999999995" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="312.84741666666656" y="211.64999999999998" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Orchestrator (orchestrator.ts)</text>
+</g>
+<g class="node" data-id="GPU" data-label="GPU Manager (gpu-manager.ts)" data-shape="rectangle">
+  <rect x="76.64916666666659" y="597.59" width="225.71799999999996" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="189.50816666666657" y="616.0400000000001" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">GPU Manager (gpu-manager.ts)</text>
+</g>
+<g class="node" data-id="Cls" data-label="isSimpleQuery() (schemas.ts)" data-shape="rectangle">
+  <rect x="330.36716666666655" y="346.40000000000003" width="211.63899999999998" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="436.18666666666655" y="364.85" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">isSimpleQuery() (schemas.ts)</text>
+</g>
+<g class="node" data-id="Direct" data-label="Skip LLM -&gt; default vector (weight 1.0)" data-shape="rectangle">
+  <rect x="40" y="750.79" width="256.8399999999999" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="168.41999999999996" y="769.24" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Skip LLM -&gt; default vector (weight 1.0)</text>
+</g>
+<g class="node" data-id="LLMGate" data-label="WebLLM Enabled + WebGPU?" data-shape="diamond">
+  <polygon points="575.3441666666665,499.60000000000014 697.2391666666665,621.4950000000001 575.3441666666665,743.3900000000001 453.44916666666654,621.4950000000001" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="575.3441666666665" y="621.4950000000001" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">WebLLM Enabled + WebGPU?</text>
+</g>
+<g class="node" data-id="W1" data-label="Worker 1: llm.worker.ts (Qwen2.5-3B-Instruct-q4f16_1-MLC)" data-shape="rectangle">
+  <rect x="199.0969166666666" y="847.6899999999999" width="374.65899999999993" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="386.42641666666657" y="866.14" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Worker 1: llm.worker.ts (Qwen2.5-3B-Instruct-q4f16_1-MLC)</text>
+</g>
+<g class="node" data-id="Rules" data-label="Rule-Based Decomposer (query-decomposer.ts)" data-shape="rectangle">
+  <rect x="601.7559166666665" y="847.6899999999999" width="325.01199999999994" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="764.2619166666665" y="866.14" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Rule-Based Decomposer (query-decomposer.ts)</text>
+</g>
+<g class="node" data-id="Sched" data-label="Inference Scheduler (inference-scheduler.ts)" data-shape="rectangle">
+  <rect x="275.0916249999999" y="988.8899999999999" width="306.4869999999999" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="428.33512499999983" y="1007.3399999999999" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Inference Scheduler (inference-scheduler.ts)</text>
+</g>
+<g class="node" data-id="W2" data-label="Worker 2: embedding.worker.ts (Xenova/gte-small, 384D)" data-shape="rectangle">
+  <rect x="218.77562499999988" y="1142.09" width="419.1189999999999" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="428.33512499999983" y="1160.54" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Worker 2: embedding.worker.ts (Xenova/gte-small, 384D)</text>
+</g>
+<g class="node" data-id="API" data-label="POST /api/recommendations (server/qdrant.ts)" data-shape="rectangle">
+  <rect x="270.6456249999999" y="1295.29" width="315.3789999999999" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="428.33512499999983" y="1313.74" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">POST /api/recommendations (server/qdrant.ts)</text>
+</g>
+<g class="node" data-id="Qdrant" data-label="Qdrant: anime-semantic-multivector-gte" data-shape="cylinder">
+  <rect x="295.46912499999996" y="1455.49" width="265.73199999999986" height="36.900000000000006" fill="var(--_node-fill)" stroke="none" />
+  <line x1="295.46912499999996" y1="1455.49" x2="295.46912499999996" y2="1492.39" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <line x1="561.2011249999998" y1="1455.49" x2="561.2011249999998" y2="1492.39" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <ellipse cx="428.3351249999999" cy="1492.39" rx="132.86599999999993" ry="7" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <ellipse cx="428.3351249999999" cy="1455.49" rx="132.86599999999993" ry="7" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="428.3351249999999" y="1473.94" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Qdrant: anime-semantic-multivector-gte</text>
+</g>
+<g class="node" data-id="Top50" data-label="Top 50 Candidates" data-shape="rectangle">
+  <rect x="352.52612499999987" y="1615.69" width="151.618" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="428.33512499999983" y="1634.14" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Top 50 Candidates</text>
+</g>
+<g class="node" data-id="CEGate" data-label="Cross-Encoder Enabled?" data-shape="diamond">
+  <polygon points="428.33512499999983,1700.5900000000001 536.8921249999999,1809.1470000000002 428.33512499999983,1917.7040000000002 319.7781249999998,1809.1470000000002" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="428.33512499999983" y="1809.1470000000002" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Cross-Encoder Enabled?</text>
+</g>
+<g class="node" data-id="W3" data-label="Worker 3: reranking.worker.ts (Xenova/ms-marco-MiniLM-L-6-v2)" data-shape="rectangle">
+  <rect x="104.5499999999999" y="2034.0040000000001" width="427.27" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="318.1849999999999" y="2052.454" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Worker 3: reranking.worker.ts (Xenova/ms-marco-MiniLM-L-6-v2)</text>
+</g>
+<g class="node" data-id="MMR" data-label="Client MMR (lambda=0.85, Genre/Tag Jaccard)" data-shape="rectangle">
+  <rect x="287.02312499999994" y="2187.204" width="315.3789999999999" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="444.7126249999999" y="2205.654" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Client MMR (lambda=0.85, Genre/Tag Jaccard)</text>
+</g>
+<g class="node" data-id="Top16" data-label="Final Top 16 Anime + Execution Console" data-shape="rectangle">
+  <rect x="309.62362499999983" y="2272.1040000000003" width="270.178" height="36.900000000000006" rx="0" ry="0" fill="var(--_node-fill)" stroke="var(--_node-stroke)" stroke-width="0.75" />
+  <text x="444.71262499999983" y="2290.554" text-anchor="middle" font-size="13" font-weight="500" fill="var(--_text)" dy="4.55">Final Top 16 Anime + Execution Console</text>
+</g>
+</svg>
