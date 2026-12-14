@@ -15,6 +15,8 @@ import MangaDexReaderPage from "./pages/MangaDexReader";
 import LibraryPage from "./pages/Library";
 import WatchlistPage from "./pages/Watchlist";
 import VectorEnginePage from "./pages/VectorEngine";
+import DiscoverPage from "./pages/Discover";
+
 
 function Router() {
   // make sure to consider if you need authentication for certain routes
@@ -32,6 +34,7 @@ function Router() {
       <Route path={"/watchlist"} component={WatchlistPage} />
       <Route path={"/recommendations"} component={VectorEnginePage} />
       <Route path={"/vector-engine"} component={VectorEnginePage} />
+      <Route path={"/discover"} component={DiscoverPage} />
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}
       <Route component={NotFound} />

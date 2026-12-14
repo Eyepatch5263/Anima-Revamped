@@ -240,12 +240,12 @@ function SemanticRecommendationEngine({ allAnime }: { allAnime: Anime[] }) {
           <b>AI VECTOR ENGINE</b>
         </div>
       </div>
-      
+
       <div className="feature-copy feature-copy--semantic">
         <p className="section-heading__eyebrow">Vector Neural Engine</p>
         <h2>Describe a vibe.<br /><em>Let vector AI find it.</em></h2>
         <p>Type any mood, aesthetic, narrative theme, or atmospheric prompt. Our semantic vector engine parses your natural language query to surface matching stories.</p>
-        
+
         <form onSubmit={handleSubmit} className="semantic-prompt-box">
           <div className="semantic-prompt-input-wrapper">
             <input
@@ -352,7 +352,7 @@ export default function Home() {
         </a>
 
         <nav className={`desktop-nav ${menuOpen ? "desktop-nav--open" : ""}`} aria-label="Primary navigation">
-          <button type="button" onClick={scrollToTrending}>Discover</button>
+          <Link href="/discover" onClick={() => setMenuOpen(false)}>Discover</Link>
           <button type="button" onClick={scrollToTrending}>Trending</button>
           <Link href="/manga" onClick={() => setMenuOpen(false)}>Manga</Link>
           <Link href="/reader" onClick={() => setMenuOpen(false)}>Reader</Link>
@@ -378,7 +378,7 @@ export default function Home() {
             <div className="hero-kicker"> Live cultural index <span>·</span> powered by AniList</div>
             <h1 id="hero-title">Follow the feeling.<br /><em>Find the story.</em></h1>
             <p className="hero-summary">A more considered way to discover anime: live signals, meaningful details, and artwork allowed to speak for itself.</p>
-            
+
             <div className="hero-cta-row">
               <button type="button" className="button button--signal" onClick={scrollToTrending}>Read the signal <ArrowDownRight size={18} /></button>
               <button type="button" className="button button--quiet" onClick={() => comingSoon("Mood finder")}>Find by mood <Compass size={17} /></button>
