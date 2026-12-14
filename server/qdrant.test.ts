@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { combinePointVector, extractAnimeMetadata, projectVectorsTo2D } from "./qdrant";
+import { applyMmrRanking, combinePointVector, extractAnimeMetadata, projectVectorsTo2D } from "./qdrant";
 
 describe("Qdrant discovery helpers", () => {
     it("extracts anime metadata across common payload schemas", () => {
@@ -55,5 +55,25 @@ describe("Qdrant discovery helpers", () => {
             expect(pt.y).toBeGreaterThanOrEqual(-1.05);
             expect(pt.y).toBeLessThanOrEqual(1.05);
         }
+    });
+
+    it("diversifies near-duplicate vectors with MMR ranking", () => {
+        const ranked = applyMmrRanking(
+            [
+                { id: "a1", relevance: 0.95, vector: [1, 0, 0] },
+                { id: "a2", relevance: 0.94, vector: [0.99, 0.05, 0] },
+                { id: "b1", relevance: 0.88, vector: [0, 1, 0] },
+            ],
+            2,
+            0.7,
+        );
+        expect(ranked.map((item) => item.id)).toEqual(["a1", "b1"]);
+    });
+
+    it("flags adult and hentai records while keeping regular anime safe", () => {
+        expect(extractAnimeMetadata(1, { title: "Safe Show", genres: ["Action", "Shounen"] }).isAdult).toBe(false);
+        expect(extractAnimeMetadata(2, { title: "Adult Flag", isAdult: true }).isAdult).toBe(true);
+        expect(extractAnimeMetadata(3, { title: "Hentai Genre", genres: ["Hentai"] }).isAdult).toBe(true);
+        expect(extractAnimeMetadata(4, { title: "Rx Rated", rating: "Rx - Hentai" }).isAdult).toBe(true);
     });
 });

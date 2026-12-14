@@ -7,7 +7,7 @@ import { registerOAuthRoutes } from "./oauth.js";
 import { registerStorageProxy } from "./storageProxy.js";
 import { appRouter } from "../routers.js";
 import { proxyMangaDexPage, proxyMangaDexCover } from "../mangadex.js";
-import { handleQdrantDiscover } from "../qdrant.js";
+import { handleQdrantDiscover, handleQdrantRecommend } from "../qdrant.js";
 import { createContext } from "./context.js";
 import { serveStatic, setupVite } from "./vite.js";
 
@@ -41,6 +41,7 @@ async function startServer() {
   app.get("/api/mangadex/page/:chapterId/:pageIndex", proxyMangaDexPage);
   app.get("/api/mangadex/cover/:mangaId/:filename", proxyMangaDexCover);
   app.get("/api/qdrant/points", handleQdrantDiscover);
+  app.post("/api/recommendations", handleQdrantRecommend);
   // tRPC API
   app.use(
     "/api/trpc",

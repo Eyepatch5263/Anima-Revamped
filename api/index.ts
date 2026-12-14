@@ -5,7 +5,7 @@ import { registerStorageProxy } from "../server/_core/storageProxy.js";
 import { appRouter } from "../server/routers.js";
 import { proxyMangaDexPage, proxyMangaDexCover } from "../server/mangadex.js";
 import { createContext } from "../server/_core/context.js";
-import { handleQdrantDiscover } from "../server/qdrant.js";
+import { handleQdrantDiscover, handleQdrantRecommend } from "../server/qdrant.js";
 
 
 const app = express();
@@ -19,6 +19,7 @@ registerOAuthRoutes(app);
 app.get(["/api/mangadex/page/:chapterId/:pageIndex", "/mangadex/page/:chapterId/:pageIndex"], proxyMangaDexPage);
 app.get(["/api/mangadex/cover/:mangaId/:filename", "/mangadex/cover/:mangaId/:filename"], proxyMangaDexCover);
 app.get(["/api/qdrant/points", "/qdrant/points"], handleQdrantDiscover);
+app.post(["/api/recommendations", "/recommendations"], handleQdrantRecommend);
 
 const trpcHandler = createExpressMiddleware({
   router: appRouter,

@@ -220,7 +220,8 @@ function SemanticRecommendationEngine({ allAnime }: { allAnime: Anime[] }) {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    setLocation("/recommendations");
+    const q = promptText.trim();
+    setLocation(q ? `/recommendations?q=${encodeURIComponent(q)}` : "/recommendations");
   };
 
   const matchedAnime = useMemo(() => {
