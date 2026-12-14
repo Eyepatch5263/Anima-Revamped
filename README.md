@@ -2,15 +2,6 @@
 
 An editorial-grade anime and manga discovery, reading, and recommendation platform built with a **Midnight Editorial** aesthetic. Combines live **AniList** and **MangaDex** integrations with a **browser-native hybrid AI recommendation engine** and **2D latent vector atlas** backed by **Qdrant**.
 
----
-
-## Demo
-
-/home/eyepatch/Documents/anima-redesign-local/client/public/anima.mp4
-[Watch demo video](client/public/anima.mp4)
-
----
-
 ## Features & Functionalities
 
 ### 1. Anime Search, Discovery & Collections (`/`, `/collection/:collection`, `/anime/:id`)
