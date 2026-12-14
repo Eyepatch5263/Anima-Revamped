@@ -4,6 +4,14 @@ An editorial-grade anime and manga discovery, reading, and recommendation platfo
 
 ---
 
+## Demo
+
+<video src="client/public/anima.mp4" controls width="100%"></video>
+
+[Watch demo video](client/public/anima.mp4)
+
+---
+
 ## Features & Functionalities
 
 ### 1. Anime Search, Discovery & Collections (`/`, `/collection/:collection`, `/anime/:id`)
