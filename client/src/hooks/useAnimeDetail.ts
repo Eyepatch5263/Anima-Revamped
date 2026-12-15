@@ -16,6 +16,12 @@ export type RelatedAnime = {
   genres?: Array<string | null> | null;
 };
 
+export type FuzzyDate = {
+  year?: number | null;
+  month?: number | null;
+  day?: number | null;
+};
+
 export type AnimeDetail = {
   id: number;
   title: { userPreferred?: string | null; english?: string | null; native?: string | null };
@@ -30,6 +36,15 @@ export type AnimeDetail = {
   duration?: number | null;
   season?: string | null;
   seasonYear?: number | null;
+  startDate?: FuzzyDate | null;
+  endDate?: FuzzyDate | null;
+  externalLinks?: Array<{
+    id: number;
+    url?: string | null;
+    site?: string | null;
+    type?: string | null;
+    color?: string | null;
+  } | null> | null;
   genres?: Array<string | null> | null;
   trailer?: { id?: string | null; site?: string | null; thumbnail?: string | null } | null;
   characters?: {
@@ -68,6 +83,9 @@ const DETAIL_QUERY = `
       duration
       season
       seasonYear
+      startDate { year month day }
+      endDate { year month day }
+      externalLinks { id url site type color }
       genres
       trailer { id site thumbnail }
       characters(perPage: 12, sort: [ROLE, RELEVANCE]) {

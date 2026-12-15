@@ -2,9 +2,9 @@
  * Midnight Editorial design reminder: a detail page should feel like reading a feature, not opening a dashboard.
  * Build with oversized type, vertical cutlines, cinematic artwork, and compact factual annotations.
  */
-import { ArrowLeft, ArrowUpRight, Bookmark, Check, CircleAlert, ExternalLink, Film, GitBranch, LoaderCircle, Sparkles, Users } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, Bookmark, Check, CircleAlert, ExternalLink, Film, GitBranch, LoaderCircle, Sparkles, Tv, Users } from "lucide-react";
 import { Link, useRoute } from "wouter";
-import { type AnimeDetail, type RelatedAnime, useAnimeDetail } from "@/hooks/useAnimeDetail";
+import { type AnimeDetail, type FuzzyDate, type RelatedAnime, useAnimeDetail } from "@/hooks/useAnimeDetail";
 import { useWatchlist } from "@/hooks/useWatchlist";
 
 const BRAND_MARK = "/anima-brand-mark_e15d6eac.png";
@@ -17,8 +17,74 @@ function relatedTitle(anime: RelatedAnime) {
   return anime.title.userPreferred || anime.title.english || anime.title.native || "Untitled story";
 }
 
+function StreamingSiteIcon({ site, color }: { site: string; color?: string | null }) {
+  const s = site.toLowerCase();
+  if (s.includes("crunchyroll")) {
+    return (
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" aria-hidden="true">
+        <path d="M12 2a10 10 0 1 0 9.6 12.8 7.5 7.5 0 1 1-6.8-10.3A10 10 0 0 0 12 2Z" fill={color || "#F47521"} />
+        <circle cx="14.5" cy="9.5" r="2.2" fill={color || "#F47521"} />
+      </svg>
+    );
+  }
+  if (s.includes("netflix")) {
+    return (
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" aria-hidden="true">
+        <path d="M6 3h3.2l5.6 13.8V3H18v18h-3.1L9.2 7.2V21H6V3Z" fill={color || "#E50914"} />
+      </svg>
+    );
+  }
+  if (s.includes("youtube")) {
+    return (
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" aria-hidden="true">
+        <rect x="2.5" y="5.5" width="19" height="13" rx="3.5" fill={color || "#FF0000"} />
+        <path d="M10 9.2v5.6l5-2.8-5-2.8Z" fill="#11110f" />
+      </svg>
+    );
+  }
+  if (s.includes("hidive")) {
+    return (
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" aria-hidden="true">
+        <rect x="3" y="4" width="18" height="16" rx="2" fill={color || "#00AEF0"} />
+        <path d="M8 7.5v9M16 7.5v9M8 12h8" stroke="#11110f" strokeWidth="2.2" strokeLinecap="square" />
+      </svg>
+    );
+  }
+  if (s.includes("hulu")) {
+    return (
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" aria-hidden="true">
+        <path d="M6 4v16M6 12.5c0-2 1.5-3.2 3.5-3.2 2 0 3.2 1.2 3.2 3.2V20" stroke={color || "#1CE783"} strokeWidth="2.6" strokeLinecap="round" />
+      </svg>
+    );
+  }
+  if (s.includes("amazon") || s.includes("prime")) {
+    return (
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" aria-hidden="true">
+        <circle cx="12" cy="12" r="9" fill={color || "#00A8E1"} />
+        <path d="M10 8.5v7l6-3.5-6-3.5Z" fill="#11110f" />
+      </svg>
+    );
+  }
+  return <Tv size={14} style={{ color: color || "var(--signal)", flexShrink: 0 }} />;
+}
+
 function detailText(value?: string | null) {
   return value ? value.replace(/_/g, " ") : "—";
+}
+
+function formatFuzzyDate(date?: FuzzyDate | null) {
+  if (!date?.year) return "—";
+  if (date.month && date.day) {
+    return new Intl.DateTimeFormat("en", { month: "short", day: "numeric", year: "numeric" }).format(
+      new Date(Date.UTC(date.year, date.month - 1, date.day)),
+    );
+  }
+  if (date.month) {
+    return new Intl.DateTimeFormat("en", { month: "short", year: "numeric" }).format(
+      new Date(Date.UTC(date.year, date.month - 1, 1)),
+    );
+  }
+  return String(date.year);
 }
 
 function stripHtml(value?: string | null) {
@@ -79,6 +145,9 @@ export default function AnimeDetailPage() {
   const relatedIds = new Set(relatedStories.map((entry) => entry.anime.id));
   const recommendations = (anime.recommendations?.nodes || []).flatMap((entry) => entry?.mediaRecommendation && entry.mediaRecommendation.id !== anime.id && !relatedIds.has(entry.mediaRecommendation.id) ? [{ anime: entry.mediaRecommendation, rating: entry.rating }] : []).filter((entry, index, entries) => entries.findIndex((candidate) => candidate.anime.id === entry.anime.id) === index).slice(0, 6);
   const synopsis = stripHtml(anime.description).split(/\n\s*\n/);
+  const streamingLinks = (anime.externalLinks || []).filter(
+    (link): link is NonNullable<typeof link> => Boolean(link?.url && link?.site && link.type === "STREAMING"),
+  );
   const saved = isSaved(anime.id);
   const watchlistEntry = {
     id: anime.id,
@@ -110,16 +179,17 @@ export default function AnimeDetailPage() {
               <p className="detail-hero__native">
                 {[
                   anime.title.native,
-                  anime.title.english && anime.title.english !== titleOf(anime) ? anime.title.english : null,
+                  anime.title.english && anime.title.english !== titleOf(anime) ? titleOf(anime) : null,
                 ]
                   .filter(Boolean)
                   .join(" · ")}
               </p>
-              <h1>{titleOf(anime)}</h1>
+              <h1>{anime.title.english || titleOf(anime)}</h1>
               <div className="detail-hero__facts">
                 <span><b>{anime.averageScore ?? "—"}</b><small>index</small></span>
                 <span>{detailText(anime.format)}</span>
-                <span>{anime.episodes ? `${anime.episodes} episodes` : detailText(anime.status)}</span>
+                {anime.episodes && <span>{anime.episodes} episodes</span>}
+                <span>{detailText(anime.status)}</span>
                 {anime.duration && <span>{anime.duration} min</span>}
               </div>
               <div className="detail-hero__genres">{anime.genres?.filter(Boolean).map((genre) => <span key={genre}>{genre}</span>)}</div>
@@ -136,7 +206,34 @@ export default function AnimeDetailPage() {
             <div className="detail-story__prose">{synopsis.map((paragraph, index) => <p key={index}>{paragraph}</p>)}</div>
           </div>
           <div className="detail-story__notes">
-            <dl><div><dt>Status</dt><dd>{detailText(anime.status)}</dd></div><div><dt>Popularity</dt><dd>{anime.popularity ? new Intl.NumberFormat("en", { notation: "compact" }).format(anime.popularity) : "—"}</dd></div><div><dt>Format</dt><dd>{detailText(anime.format)}</dd></div></dl>
+            <dl>
+              <div><dt>Status</dt><dd>{detailText(anime.status)}</dd></div>
+              <div><dt>Start date</dt><dd>{formatFuzzyDate(anime.startDate)}</dd></div>
+              <div><dt>End date</dt><dd>{formatFuzzyDate(anime.endDate)}</dd></div>
+              <div><dt>Popularity</dt><dd>{anime.popularity ? new Intl.NumberFormat("en", { notation: "compact" }).format(anime.popularity) : "—"}</dd></div>
+              <div><dt>Format</dt><dd>{detailText(anime.format)}</dd></div>
+            </dl>
+            {streamingLinks.length > 0 && (
+              <div className="detail-streaming">
+                <p className="section-heading__eyebrow">Where to stream</p>
+                <div className="detail-streaming__links">
+                  {streamingLinks.map((link) => (
+                    <a
+                      key={link.id}
+                      href={link.url!}
+                      target="_blank"
+                      rel="noreferrer"
+                      title={`Watch on ${link.site}`}
+                      aria-label={`Watch on ${link.site}`}
+                    >
+                      <StreamingSiteIcon site={link.site!} color={link.color} />
+                      <span>{link.site}</span>
+                      <ArrowUpRight size={12} />
+                    </a>
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
         </section>
 

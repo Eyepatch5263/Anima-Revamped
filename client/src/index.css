@@ -1026,6 +1026,12 @@
   .rec-error { margin-top: 1.5rem; }
 
   .anima-page > .rec-modal-backdrop { align-items: center; backdrop-filter: blur(8px); background: rgb(10 9 8 / 78%); display: flex; inset: 0; justify-content: center; padding: 1.5rem; position: fixed; z-index: 60; }
+
+  .detail-streaming { border-top: 1px solid var(--rule); margin-top: 1.4rem; padding-top: 1.15rem; }
+  .detail-streaming__links { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.7rem; }
+  .detail-streaming__links a { align-items: center; background: #191815; border: 1px solid var(--rule); color: var(--paper); display: inline-flex; flex-direction: row; font-size: 0.65rem; font-weight: 700; gap: 0.45rem; letter-spacing: 0.06em; padding: 0.42rem 0.72rem; text-decoration: none; text-transform: uppercase; transition: border-color 160ms ease, color 160ms ease, background 160ms ease; white-space: nowrap; }
+  .detail-streaming__links a:hover { background: #22201c; border-color: var(--signal); color: var(--paper); }
+  .detail-streaming__links a svg { display: inline-block; flex-shrink: 0; }
   .rec-modal { background: #161512; border: 1px solid var(--signal); box-shadow: 0 24px 60px rgb(0 0 0 / 65%); max-width: 520px; padding: 1.6rem; width: 100%; }
   .rec-modal__head { align-items: center; display: flex; justify-content: space-between; margin-bottom: 0.75rem; }
   .rec-modal__head button { background: transparent; border: 0; color: #a79f94; display: inline-flex; padding: 0.2rem; }
