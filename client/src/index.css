@@ -86,7 +86,7 @@
 @layer base {
   * { @apply border-border outline-ring/50; }
   html { scroll-behavior: smooth; }
-  body { @apply bg-background text-foreground; font-family: "Manrope", ui-sans-serif, system-ui, sans-serif; min-width: 320px; }
+  body { @apply bg-background text-foreground; font-family: "Inria Sans", ui-sans-serif, system-ui, sans-serif; min-width: 320px; }
   button:not(:disabled), [role="button"]:not([aria-disabled="true"]), [type="button"]:not(:disabled), [type="submit"]:not(:disabled), [type="reset"]:not(:disabled), a[href], select:not(:disabled), input[type="checkbox"]:not(:disabled), input[type="radio"]:not(:disabled) { @apply cursor-pointer; }
   ::selection { background: #f14337; color: #1b110e; }
 }
@@ -155,7 +155,7 @@
   .signal-strip b { color: var(--signal); }
   .signal-strip b, .signal-strip i { font-style: italic; }
   .signal-strip__rule { background: var(--rule); height: 18px; width: 1px; }
-  .signal-strip button { align-items: center; background: transparent; border: 0; color: inherit; display: inline-flex; font-family: "Manrope", sans-serif; font-size: 0.65rem; font-weight: 800; gap: 0.4rem; letter-spacing: 0.09em; padding: 0.35rem 0; text-transform: uppercase; }
+  .signal-strip button { align-items: center; background: transparent; border: 0; color: inherit; display: inline-flex; font-family: "Inria Sans", sans-serif; font-size: 0.65rem; font-weight: 800; gap: 0.4rem; letter-spacing: 0.09em; padding: 0.35rem 0; text-transform: uppercase; }
 
   .continue-section { display: grid; gap: clamp(2rem, 4vw, 5rem); grid-template-columns: clamp(80px, 10vw, 160px) minmax(0, 1fr); padding: clamp(3.5rem, 6vw, 5.5rem) clamp(1rem, 6vw, 8rem) 0; }
   .continue-section__body { min-width: 0; position: relative; }
@@ -291,7 +291,7 @@
   .semantic-prompt-input-wrapper { align-items: center; background: #1c1a17; border: 1px solid var(--rule); display: flex; gap: 0.75rem; padding: 0.4rem 0.4rem 0.4rem 0.9rem; transition: border-color 200ms ease; }
   .semantic-prompt-input-wrapper:focus-within { border-color: var(--signal); }
   .semantic-prompt-icon { color: var(--signal); flex-shrink: 0; }
-  .semantic-prompt-input { background: transparent; border: 0; color: var(--paper); font-family: "Manrope", sans-serif; font-size: 0.82rem; outline: none; width: 100%; }
+  .semantic-prompt-input { background: transparent; border: 0; color: var(--paper); font-family: "Inria Sans", sans-serif; font-size: 0.82rem; outline: none; width: 100%; }
   .semantic-prompt-input::placeholder { color: #887f74; }
   .semantic-prompt-btn { border-radius: 0; font-size: 0.62rem; font-weight: 800; letter-spacing: 0.08em; padding: 0.55rem 0.9rem; text-transform: uppercase; white-space: nowrap; }
 
@@ -319,7 +319,7 @@
   .genre-index > div { margin-top: 1.5rem; }
   .genre-index button { align-items: baseline; background: transparent; border: 0; border-bottom: 1px solid var(--rule); color: #ddd5c9; display: flex; font-family: "DM Serif Display", Georgia, serif; font-size: 1.04rem; justify-content: flex-start; padding: 0.72rem 0; text-align: left; width: 100%; }
   .genre-index button:hover, .genre-index button:focus-visible { color: var(--signal); }
-  .genre-index button span { color: #776e64; font-family: "Manrope", sans-serif; font-size: 0.55rem; font-weight: 800; letter-spacing: 0.08em; margin-right: 0.65rem; }
+  .genre-index button span { color: #776e64; font-family: "Inria Sans", sans-serif; font-size: 0.55rem; font-weight: 800; letter-spacing: 0.08em; margin-right: 0.65rem; }
   .genre-index__loader { animation: spin 0.8s linear infinite; color: var(--signal); }
 
   .site-footer { align-items: center; border-top: 1px solid var(--rule); display: grid; gap: 1.5rem; grid-template-columns: 1fr 1.5fr auto; margin-top: clamp(5rem, 9vw, 9rem); padding: 2rem clamp(1rem, 6vw, 8rem); }
@@ -475,7 +475,7 @@
   .studio-list { border-top: 1px solid var(--rule); }
   .studio-list a { align-items: center; border-bottom: 1px solid var(--rule); color: #ded5ca; display: grid; font-family: "DM Serif Display", Georgia, serif; font-size: clamp(1.4rem, 2.5vw, 2.25rem); gap: 1rem; grid-template-columns: 35px 1fr auto; padding: 1.1rem 0; text-decoration: none; transition: color 180ms cubic-bezier(0.23, 1, 0.32, 1); }
   .studio-list a:hover, .studio-list a:focus-visible { color: var(--signal); }
-  .studio-list a span { color: var(--signal); font-family: "Manrope", sans-serif; font-size: 0.62rem; font-weight: 800; letter-spacing: 0.08em; }
+  .studio-list a span { color: var(--signal); font-family: "Inria Sans", sans-serif; font-size: 0.62rem; font-weight: 800; letter-spacing: 0.08em; }
   .studio-list > p { color: var(--ash); font-size: 0.86rem; line-height: 1.6; padding-top: 1rem; }
 
   .detail-relations { display: grid; gap: clamp(2rem, 5vw, 6rem); grid-template-columns: clamp(90px, 12vw, 200px) minmax(0, 1fr); padding: clamp(5rem, 9vw, 8rem) clamp(1rem, 6vw, 8rem); }
@@ -528,7 +528,7 @@
   .detail-loading__poster { border: 1px solid rgb(241 238 231 / 23%); height: min(34vw, 340px); max-height: 340px; min-height: 250px; position: absolute; top: 8%; transform-origin: bottom center; width: min(23vw, 225px); }
   .detail-loading__poster--rear { background: #24211d; left: 14%; transform: rotate(-8deg); }
   .detail-loading__poster--front { align-items: center; background: #1b1a17; display: flex; justify-content: center; left: 34%; transform: rotate(6deg); }
-  .detail-loading__poster--front::before { border: 1px solid rgb(241 238 231 / 17%); color: #aaa095; content: "ANIMA / UNSEALED"; font-family: "Manrope", sans-serif; font-size: 0.49rem; font-weight: 800; left: 11px; letter-spacing: 0.13em; padding: 0.28rem; position: absolute; top: 11px; }
+  .detail-loading__poster--front::before { border: 1px solid rgb(241 238 231 / 17%); color: #aaa095; content: "ANIMA / UNSEALED"; font-family: "Inria Sans", sans-serif; font-size: 0.49rem; font-weight: 800; left: 11px; letter-spacing: 0.13em; padding: 0.28rem; position: absolute; top: 11px; }
   .detail-loading__poster--front img { height: 38px; object-fit: contain; width: 38px; }
   .detail-loading__artifact > i { background: var(--signal); bottom: 0; display: block; height: 3px; left: 0; position: absolute; width: 78%; }
   .detail-loading__copy { border-top: 1px solid var(--rule); max-width: 560px; padding-top: 0.95rem; }
@@ -564,7 +564,7 @@
   .watchlist-controls__filters button.is-active b { background: var(--signal); color: #21120f; }
   .watchlist-controls__sort { align-items: center; border-bottom: 1px solid var(--rule); color: #a69d92; display: flex; gap: 0.45rem; padding-bottom: 0.37rem; }
   .watchlist-controls__sort > span { font-size: 0.58rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; white-space: nowrap; }
-  .watchlist-controls__sort select { appearance: none; background: transparent; border: 0; color: #f0e8dd; font-family: "Manrope", sans-serif; font-size: 0.68rem; font-weight: 800; outline: none; padding: 0 0.25rem; }
+  .watchlist-controls__sort select { appearance: none; background: transparent; border: 0; color: #f0e8dd; font-family: "Inria Sans", sans-serif; font-size: 0.68rem; font-weight: 800; outline: none; padding: 0 0.25rem; }
   .watchlist-controls__sort select option { background: #211f1b; color: #f0e8dd; }
   .watchlist-shelf { padding: clamp(3rem, 6vw, 6rem) 0; }
   .watchlist-card { align-items: center; border-bottom: 1px solid var(--rule); display: grid; gap: clamp(0.9rem, 2vw, 2rem); grid-template-columns: 42px 96px minmax(190px, 1fr) minmax(190px, 0.64fr) auto; padding: 1rem 0; }
@@ -581,7 +581,7 @@
   .watchlist-card__tracking { border-left: 1px solid var(--rule); display: grid; gap: 0.7rem; padding-left: clamp(0.8rem, 1.5vw, 1.4rem); }
   .watchlist-card__tracking label, .progress-control { display: block; }
   .watchlist-card__tracking label > span, .progress-control > span { color: #9c9287; display: block; font-size: 0.55rem; font-weight: 800; letter-spacing: 0.11em; margin-bottom: 0.35rem; text-transform: uppercase; }
-  .watchlist-card__tracking select { appearance: none; background: #25221e; border: 1px solid rgb(241 238 231 / 24%); color: #e6ded2; font-family: "Manrope", sans-serif; font-size: 0.66rem; font-weight: 800; letter-spacing: 0.04em; max-width: 100%; outline: none; padding: 0.43rem 1.75rem 0.43rem 0.55rem; text-transform: uppercase; }
+  .watchlist-card__tracking select { appearance: none; background: #25221e; border: 1px solid rgb(241 238 231 / 24%); color: #e6ded2; font-family: "Inria Sans", sans-serif; font-size: 0.66rem; font-weight: 800; letter-spacing: 0.04em; max-width: 100%; outline: none; padding: 0.43rem 1.75rem 0.43rem 0.55rem; text-transform: uppercase; }
   .watchlist-card__tracking select:focus-visible { border-color: var(--signal); }
   .progress-control > div:not(.progress-meter) { align-items: center; display: flex; gap: 0.38rem; }
   .progress-control button { align-items: center; background: transparent; border: 1px solid rgb(241 238 231 / 24%); color: #e2d9cd; display: inline-flex; height: 24px; justify-content: center; width: 24px; }
@@ -605,7 +605,7 @@
   .watchlist-empty__poster { border: 1px solid rgb(241 238 231 / 23%); height: 230px; position: absolute; transform-origin: bottom center; width: 160px; }
   .watchlist-empty__poster--rear { background: linear-gradient(145deg, #26231f, #171613); left: 30%; top: 28px; transform: rotate(-9deg); }
   .watchlist-empty__poster--front { align-items: center; background: #1d1b18; bottom: 20px; color: var(--signal); display: flex; justify-content: center; left: 48%; transform: rotate(6deg); }
-  .watchlist-empty__poster--front::before { border: 1px solid rgb(241 238 231 / 18%); content: "ANIMA / SLOT 04"; color: #b4aba0; font-family: "Manrope", sans-serif; font-size: 0.5rem; font-weight: 800; left: 12px; letter-spacing: 0.12em; padding: 0.3rem; position: absolute; top: 12px; }
+  .watchlist-empty__poster--front::before { border: 1px solid rgb(241 238 231 / 18%); content: "ANIMA / SLOT 04"; color: #b4aba0; font-family: "Inria Sans", sans-serif; font-size: 0.5rem; font-weight: 800; left: 12px; letter-spacing: 0.12em; padding: 0.3rem; position: absolute; top: 12px; }
   .watchlist-empty__artifact-rule { background: var(--signal); bottom: 0; height: 3px; left: 0; position: absolute; width: 78%; }
   .watchlist-empty__copy { align-self: center; max-width: 560px; }
   .watchlist-empty__copy h2 { font-family: "DM Serif Display", Georgia, serif; font-size: clamp(3rem, 5.5vw, 5.7rem); font-weight: 400; letter-spacing: -0.06em; line-height: 0.88; margin: 1rem 0 1.5rem; }
@@ -789,7 +789,7 @@
   .collection-card__fallback { background: #211f1b; }
   .collection-card__score { align-items: baseline; background: rgb(17 17 15 / 90%); bottom: 0.5rem; color: #eee4d5; display: flex; flex-direction: column; font-family: "DM Serif Display", Georgia, serif; left: 0.5rem; line-height: 0.9; padding: 0.35rem 0.42rem 0.32rem; position: absolute; }
   .collection-card__score b { color: var(--paper); font-size: 0.98rem; font-weight: 400; }
-  .collection-card__score small { color: var(--signal); font-family: "Manrope", sans-serif; font-size: 0.42rem; font-weight: 800; letter-spacing: 0.12em; margin-top: 0.16rem; text-transform: uppercase; }
+  .collection-card__score small { color: var(--signal); font-family: "Inria Sans", sans-serif; font-size: 0.42rem; font-weight: 800; letter-spacing: 0.12em; margin-top: 0.16rem; text-transform: uppercase; }
   .collection-card__copy { border-bottom: 1px solid var(--rule); padding: 0.65rem 0 0.8rem; }
   .collection-card__copy p, .collection-card__copy > span { color: #9f968b; display: block; font-size: 0.55rem; font-weight: 800; letter-spacing: 0.08em; overflow: hidden; text-overflow: ellipsis; text-transform: uppercase; white-space: nowrap; }
   .collection-card__copy h2 { font-family: "DM Serif Display", Georgia, serif; font-size: clamp(1.1rem, 1.65vw, 1.6rem); font-weight: 400; line-height: 0.98; margin: 0.48rem 0 0.55rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

@@ -145,10 +145,10 @@ export default function VectorEnginePage() {
             <p>VECTOR<br />ENGINE</p>
           </div>
           <div className="rec-masthead__copy">
-            <p className="section-heading__eyebrow">Hybrid Browser-Inference Engine</p>
+            <p className="section-heading__eyebrow">Private Browser AI</p>
             <h1>Describe a vibe.<br /><em>Let browser AI find it.</em></h1>
             <p>
-              Query embeddings run locally in your browser via Transformers.js (GTE Small) with optional WebLLM query decomposition, while Qdrant handles multivector retrieval and MMR diversification.
+              Tell Anima the mood, plot, or kind of characters you are looking for. The AI runs right inside your browser—so your searches stay private on your device while surfacing stories that match the feeling.
             </p>
           </div>
         </section>
@@ -425,7 +425,7 @@ export default function VectorEnginePage() {
           <img src={BRAND_MARK} alt="" />
           <span>ANIMA</span>
         </div>
-        <p>Browser-native GTE Small inference · Qdrant multivector MMR retrieval.</p>
+        <p>Private in-browser AI · Built for story discovery.</p>
         <Link href="/discover">Explore latent atlas <ArrowUpRight size={15} /></Link>
       </footer>
     </div>

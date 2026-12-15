@@ -94,7 +94,7 @@ export function ArchiveSignalVector() {
         fontSize="9"
         fontWeight="700"
         letterSpacing="2.2"
-        fontFamily="Manrope, ui-sans-serif, system-ui, sans-serif"
+        fontFamily="Inria Sans, ui-sans-serif, system-ui, sans-serif"
       >
         SIGNAL // 04—07
       </text>
@@ -152,7 +152,7 @@ export function ArchiveSignalVector() {
             fontSize="9.5"
             fontWeight="800"
             letterSpacing="1.8"
-            fontFamily="Manrope, ui-sans-serif, system-ui, sans-serif"
+            fontFamily="Inria Sans, ui-sans-serif, system-ui, sans-serif"
           >
             {item.label}
           </text>

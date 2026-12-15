@@ -9,15 +9,15 @@
 .archive-filter-field > span:first-child { color: #a99f92; display: block; font-size: 0.57rem; font-weight: 800; letter-spacing: 0.12em; margin-bottom: 0.4rem; text-transform: uppercase; }
 .archive-search { align-items: center; border-bottom: 1px solid #71695f; display: flex; gap: 0.6rem; padding: 0.55rem 0; }
 .archive-search svg { color: var(--signal); flex: 0 0 auto; }
-.archive-search input { background: transparent; border: 0; color: var(--paper); font-family: "Manrope", sans-serif; font-size: 0.9rem; outline: none; width: 100%; }
+.archive-search input { background: transparent; border: 0; color: var(--paper); font-family: "Inria Sans", sans-serif; font-size: 0.9rem; outline: none; width: 100%; }
 .archive-search input::placeholder { color: #766e64; }
 .archive-search:focus-within { border-color: var(--signal); }
 .archive-filter-form__selects { display: grid; gap: 0.75rem; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.archive-filter-form select { appearance: none; background: #211f1b; border: 1px solid rgb(241 238 231 / 23%); color: #e7ded3; font-family: "Manrope", sans-serif; font-size: 0.69rem; font-weight: 800; letter-spacing: 0.03em; outline: none; padding: 0.58rem 1.7rem 0.58rem 0.65rem; width: 100%; }
+.archive-filter-form select { appearance: none; background: #211f1b; border: 1px solid rgb(241 238 231 / 23%); color: #e7ded3; font-family: "Inria Sans", sans-serif; font-size: 0.69rem; font-weight: 800; letter-spacing: 0.03em; outline: none; padding: 0.58rem 1.7rem 0.58rem 0.65rem; width: 100%; }
 .archive-filter-form select:focus-visible { border-color: var(--signal); }
 .archive-filter-form select option { background: #211f1b; color: #f1e9de; }
 .archive-filter-form__actions { align-items: center; display: flex; flex-wrap: wrap; gap: 1rem; padding-top: 0.15rem; }
-.archive-filter-reset { align-items: center; background: transparent; border: 0; color: #aaa196; display: inline-flex; font-family: "Manrope", sans-serif; font-size: 0.61rem; font-weight: 800; gap: 0.3rem; letter-spacing: 0.09em; padding: 0; text-transform: uppercase; }
+.archive-filter-reset { align-items: center; background: transparent; border: 0; color: #aaa196; display: inline-flex; font-family: "Inria Sans", sans-serif; font-size: 0.61rem; font-weight: 800; gap: 0.3rem; letter-spacing: 0.09em; padding: 0; text-transform: uppercase; }
 .archive-filter-reset:hover, .archive-filter-reset:focus-visible { color: var(--signal); }
 .archive-results-caption { align-items: center; border-bottom: 1px solid var(--rule); display: flex; justify-content: space-between; margin: 0 clamp(1rem, 6vw, 8rem); padding: 1rem 0; }
 .archive-results-caption span { color: var(--signal); font-size: 0.6rem; font-weight: 800; letter-spacing: 0.11em; text-transform: uppercase; }

@@ -25,7 +25,7 @@
 .library-filter-group--status > span { color: #a79e92; font-size: 0.54rem; font-weight: 800; letter-spacing: 0.1em; padding-top: 0.55rem; text-transform: uppercase; width: 100%; }
 .library-sort { align-items: center; border-bottom: 1px solid var(--rule); color: #a69d92; display: flex; gap: 0.45rem; padding-bottom: 0.37rem; }
 .library-sort > span { font-size: 0.58rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; white-space: nowrap; }
-.library-sort select { appearance: none; background: transparent; border: 0; color: #f0e8dd; font-family: "Manrope", sans-serif; font-size: 0.68rem; font-weight: 800; outline: none; padding: 0 0.25rem; }
+.library-sort select { appearance: none; background: transparent; border: 0; color: #f0e8dd; font-family: "Inria Sans", sans-serif; font-size: 0.68rem; font-weight: 800; outline: none; padding: 0 0.25rem; }
 .library-sort select option { background: #211f1b; color: #f0e8dd; }
 .library-shelf { padding: clamp(3rem, 6vw, 6rem) 0; }
 .library-card { align-items: center; border-bottom: 1px solid var(--rule); display: grid; gap: clamp(0.9rem, 2vw, 2rem); grid-template-columns: 42px 96px minmax(190px, 1fr) minmax(135px, 0.48fr) auto; padding: 1rem 0; }
@@ -58,7 +58,7 @@
 .library-empty__artifact > div { border: 1px solid rgb(241 238 231 / 23%); height: 230px; position: absolute; transform-origin: bottom center; width: 160px; }
 .library-empty__artifact > div:nth-child(2) { background: #26231f; left: 30%; top: 28px; transform: rotate(-9deg); }
 .library-empty__artifact > div:nth-child(3) { align-items: center; background: #1d1b18; bottom: 20px; color: var(--signal); display: flex; justify-content: center; left: 48%; transform: rotate(6deg); }
-.library-empty__artifact > div:nth-child(3)::before { border: 1px solid rgb(241 238 231 / 18%); color: #b4aba0; content: "ANIMA / FILE 09"; font-family: "Manrope", sans-serif; font-size: 0.5rem; font-weight: 800; left: 12px; letter-spacing: 0.12em; padding: 0.3rem; position: absolute; top: 12px; }
+.library-empty__artifact > div:nth-child(3)::before { border: 1px solid rgb(241 238 231 / 18%); color: #b4aba0; content: "ANIMA / FILE 09"; font-family: "Inria Sans", sans-serif; font-size: 0.5rem; font-weight: 800; left: 12px; letter-spacing: 0.12em; padding: 0.3rem; position: absolute; top: 12px; }
 .library-empty__artifact > i { background: var(--signal); bottom: 0; height: 3px; left: 0; position: absolute; width: 78%; }
 .library-empty > div:last-child { align-self: center; max-width: 560px; }
 .library-empty > div:last-child > p:not(.section-heading__eyebrow), .library-filter-empty > p:not(.section-heading__eyebrow) { color: #bab2a7; font-size: 0.9rem; line-height: 1.7; margin-bottom: 1.7rem; max-width: 400px; }

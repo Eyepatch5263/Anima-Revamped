@@ -70,7 +70,7 @@ export function SemanticVectorIllustration() {
         fontSize="8.5"
         fontWeight="700"
         letterSpacing="2"
-        fontFamily="Manrope, ui-sans-serif, system-ui, sans-serif"
+        fontFamily="Inria Sans, ui-sans-serif, system-ui, sans-serif"
       >
         LATENT SPACE // COSINE SIMILARITY
       </text>
@@ -104,7 +104,7 @@ export function SemanticVectorIllustration() {
               fontSize="7.5"
               fontWeight="700"
               letterSpacing="1.4"
-              fontFamily="Manrope, ui-sans-serif, system-ui, sans-serif"
+              fontFamily="Inria Sans, ui-sans-serif, system-ui, sans-serif"
             >
               {node.label}
             </text>
@@ -157,7 +157,7 @@ export function SemanticVectorIllustration() {
             fontSize="8"
             fontWeight="800"
             letterSpacing="1.5"
-            fontFamily="Manrope, ui-sans-serif, system-ui, sans-serif"
+            fontFamily="Inria Sans, ui-sans-serif, system-ui, sans-serif"
           >
             {node.label}
           </text>
@@ -180,7 +180,7 @@ export function SemanticVectorIllustration() {
           fontSize="7.5"
           fontWeight="800"
           letterSpacing="1.5"
-          fontFamily="Manrope, ui-sans-serif, system-ui, sans-serif"
+          fontFamily="Inria Sans, ui-sans-serif, system-ui, sans-serif"
         >
           QUERY VECTOR
         </text>
