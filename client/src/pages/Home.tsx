@@ -382,7 +382,7 @@ export default function Home() {
 
             <div className="hero-cta-row">
               <button type="button" className="button button--signal" onClick={scrollToTrending}>Read the signal <ArrowDownRight size={18} /></button>
-              <button type="button" className="button button--quiet" onClick={() => comingSoon("Mood finder")}>Find by mood <Compass size={17} /></button>
+              <Link href="/recommendations" className="button button--quiet">Find by mood <Compass size={17} /></Link>
             </div>
           </div>
 
