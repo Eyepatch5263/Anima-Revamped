@@ -132,8 +132,10 @@ function ContinueReadingCard({ item, index }: { item: ReturnType<typeof useManga
   const mangaTitleQuery = trpc.mangaDex.title.useQuery({ id: item.mangaId }, { enabled: !item.coverUrl, staleTime: 300_000, retry: false });
   const coverImage = item.coverUrl || mangaTitleQuery.data?.coverUrl;
 
+  const readerHref = item.anilistId ? `/manga/${item.anilistId}/read` : "/manga";
+
   return (
-    <Link className="continue-card continue-card--manga" href={`/reader?title=${encodeURIComponent(item.mangaId)}`} aria-label={`Continue reading ${item.title} at ${item.chapterLabel}`}>
+    <Link className="continue-card continue-card--manga" href={readerHref} aria-label={`Continue reading ${item.title} at ${item.chapterLabel}`}>
       <div className="continue-card__art">
         {coverImage ? <img src={coverImage} alt="" loading="lazy" referrerPolicy="no-referrer" /> : <div className="continue-card__fallback" />}
         <div className="continue-card__veil" />
@@ -356,7 +358,6 @@ export default function Home() {
           <Link href="/discover" onClick={() => setMenuOpen(false)}>Discover</Link>
           <button type="button" onClick={scrollToTrending}>Trending</button>
           <Link href="/manga" onClick={() => setMenuOpen(false)}>Manga</Link>
-          <Link href="/reader" onClick={() => setMenuOpen(false)}>Reader</Link>
         </nav>
 
         <div className="header-actions">
@@ -417,7 +418,7 @@ export default function Home() {
             <div className="section-heading continue-section__heading"><div><p className="section-heading__eyebrow">Your reading desk</p><h2 id="continue-reading-title">Return to<br /><em>the page.</em></h2></div><div className="section-heading__note"><span><Clock3 size={14} /> ordered by reading</span><p>Your most recent MangaDex chapters, kept locally on this device.</p></div></div>
             <img src={BRAND_MARK} alt="" className="continue-section__seal" aria-hidden="true" />
             <div className="continue-rail">{continueReadingItems.map((item, index) => <ContinueReadingCard key={item.mangaId} item={item} index={index} />)}</div>
-            <Link href="/reader" className="text-button">Open the reading room <ArrowUpRight size={17} /></Link>
+            <Link href="/manga" className="text-button">Open the reading room <ArrowUpRight size={17} /></Link>
           </div>
         </section>}
 

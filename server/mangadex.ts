@@ -80,13 +80,82 @@ async function apiJson(path: string, parameters?: URLSearchParams) {
 
 function addRatings(parameters: URLSearchParams) { ALLOWED_RATINGS.forEach((rating) => parameters.append("contentRating[]", rating)); }
 
-export async function searchMangaDex(query: string) {
-  const parameters = new URLSearchParams({ title: query, limit: "20", "order[relevance]": "desc" });
-  parameters.append("includes[]", "cover_art");
-  addRatings(parameters);
-  const payload = await apiJson("/manga", parameters);
-  const data = Array.isArray(payload.data) ? payload.data as MangaResource[] : [];
-  return data.map(normalizeManga);
+function normalizeMatchText(value: string) {
+  return value.toLocaleLowerCase().replace(/[^a-z0-9\u00c0-\uffff]+/g, " ").trim();
+}
+
+function candidateTitles(resource: MangaResource): string[] {
+  const attributes = resource.attributes || {};
+  const primary = objectStrings(attributes.title);
+  const alt = Array.isArray(attributes.altTitles) ? attributes.altTitles.flatMap(objectStrings) : [];
+  return [...primary, ...alt].map(normalizeMatchText).filter(Boolean);
+}
+
+export function scoreMangaDexMatch(resource: MangaResource, anilistId: number, titles: string[], year?: number | null): number {
+  const attributes = resource.attributes || {};
+  const links = record(attributes.links);
+  if (stringValue(links.al).trim() === String(anilistId)) return 10_000;
+
+  const queryTitles = titles.map(normalizeMatchText).filter(Boolean);
+  const resourceTitles = candidateTitles(resource);
+  let best = 0;
+
+  for (const query of queryTitles) {
+    for (const candidate of resourceTitles) {
+      if (candidate === query) {
+        best = Math.max(best, 500);
+      } else if (query.length >= 4 && candidate.length >= 4 && (candidate.includes(query) || query.includes(candidate))) {
+        best = Math.max(best, 120);
+      }
+    }
+  }
+
+  if (best === 0) return 0;
+  if (typeof attributes.year === "number" && year && attributes.year === year) best += 80;
+  return best;
+}
+
+export async function findMangaDexByAniList(input: { anilistId: number; titles: string[]; year?: number | null }): Promise<{ match: MangaDexTitleRecord | null; chapters: MangaDexChapterRecord[] }> {
+  const seenQueries = new Set<string>();
+  const uniqueQueries: string[] = [];
+  for (const raw of input.titles) {
+    const trimmed = raw.trim();
+    const key = normalizeMatchText(trimmed);
+    if (trimmed.length >= 2 && key && !seenQueries.has(key)) {
+      seenQueries.add(key);
+      uniqueQueries.push(trimmed);
+    }
+    if (uniqueQueries.length >= 3) break;
+  }
+
+  const candidates = new Map<string, MangaResource>();
+  for (const query of uniqueQueries) {
+    const parameters = new URLSearchParams({ title: query, limit: "15", "order[relevance]": "desc" });
+    ["cover_art", "author", "artist"].forEach((value) => parameters.append("includes[]", value));
+    addRatings(parameters);
+    const payload = await apiJson("/manga", parameters);
+    const data = Array.isArray(payload.data) ? payload.data as MangaResource[] : [];
+    for (const item of data) {
+      if (item?.id && !candidates.has(item.id)) candidates.set(item.id, item);
+    }
+    if (data.some((item) => stringValue(record(item.attributes?.links).al).trim() === String(input.anilistId))) break;
+  }
+
+  const ranked = Array.from(candidates.values())
+    .map((resource) => ({ resource, score: scoreMangaDexMatch(resource, input.anilistId, input.titles, input.year) }))
+    .filter((entry) => entry.score > 0)
+    .sort((first, second) => second.score - first.score);
+
+  if (!ranked.length) return { match: null, chapters: [] };
+
+  for (const entry of ranked.slice(0, 3)) {
+    const chapters = await getMangaDexChapters(entry.resource.id);
+    if (chapters.length > 0) {
+      return { match: normalizeMangaDetail(entry.resource), chapters };
+    }
+  }
+
+  return { match: normalizeMangaDetail(ranked[0].resource), chapters: [] };
 }
 
 export async function getMangaDexTitle(id: string) {

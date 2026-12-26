@@ -2,7 +2,6 @@ import { describe, expect, it } from "vitest";
 import {
   getMangaDexContinueReading,
   getMangaDexLastReadChapter,
-  getMangaDexTitleIdFromSearch,
   MANGADEX_READING_PROGRESS_STORAGE_KEY,
   readMangaDexReadingProgress,
   resolveMangaDexLastReadChapter,
@@ -59,14 +58,6 @@ describe("MangaDex reading progress", () => {
     expect(resolveMangaDexLastReadChapter([], "removed-chapter")).toBeNull();
   });
 
-  it("accepts only a valid MangaDex title ID from a reader URL", () => {
-    const titleId = "a17fc281-4488-43b2-98d4-c3a4a72b8439";
-
-    expect(getMangaDexTitleIdFromSearch(`?title=${titleId}`)).toBe(titleId);
-    expect(getMangaDexTitleIdFromSearch("?title=not-a-mangadex-id")).toBeNull();
-    expect(getMangaDexTitleIdFromSearch("")).toBeNull();
-  });
-
   it("returns shelf-ready records in recent reading order while keeping old chapter-only entries private", () => {
     const storage = createStorage();
     const originalNow = Date.now;
@@ -80,6 +71,19 @@ describe("MangaDex reading progress", () => {
     expect(getMangaDexContinueReading(storage)).toEqual([
       expect.objectContaining({ mangaId: "title-b", title: "Second manga", chapterId: "chapter-4", chapterLabel: "Ch. 4 — Return" }),
       expect.objectContaining({ mangaId: "title-a", title: "First manga", chapterId: "chapter-1", chapterLabel: "Ch. 1 — Arrival" }),
+    ]);
+  });
+
+  it("persists optional anilistId so Continue reading can link back to the unified manga page", () => {
+    const storage = createStorage();
+    saveMangaDexLastReadChapter("md-1", "ch-5", {
+      title: "Solo Leveling",
+      chapterLabel: "Ch. 5",
+      anilistId: 105398,
+    }, storage);
+
+    expect(getMangaDexContinueReading(storage)).toEqual([
+      expect.objectContaining({ mangaId: "md-1", title: "Solo Leveling", chapterId: "ch-5", anilistId: 105398 }),
     ]);
   });
 });

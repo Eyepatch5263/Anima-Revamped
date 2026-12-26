@@ -17,7 +17,8 @@ export type RelatedMangaMedia = {
 
 export type MangaDetail = {
   id: number;
-  title: { userPreferred?: string | null; english?: string | null; native?: string | null };
+  title: { userPreferred?: string | null; english?: string | null; romaji?: string | null; native?: string | null };
+  synonyms?: Array<string | null> | null;
   description?: string | null;
   coverImage?: { extraLarge?: string | null; large?: string | null; color?: string | null } | null;
   bannerImage?: string | null;
@@ -44,7 +45,7 @@ type AniListResponse = { data?: { Media?: MangaDetail | null }; errors?: Array<{
 const DETAIL_QUERY = `
   query AnimaMangaDetail($id: Int!) {
     Media(id: $id, type: MANGA) {
-      id title { userPreferred english native } description(asHtml: true) coverImage { extraLarge large color } bannerImage
+      id title { userPreferred english romaji native } synonyms description(asHtml: true) coverImage { extraLarge large color } bannerImage
       averageScore popularity favourites format status(version: 2) chapters volumes countryOfOrigin source
       startDate { year month day } endDate { year month day } genres
       characters(perPage: 12, sort: [ROLE, RELEVANCE]) { edges { role node { id name { full native } image { large } description } } }

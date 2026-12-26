@@ -3,7 +3,7 @@ import { getSessionCookieOptions } from "./_core/cookies.js";
 import { systemRouter } from "./_core/systemRouter.js";
 import { publicProcedure, router } from "./_core/trpc.js";
 import { z } from "zod";
-import { getMangaDexChapters, getMangaDexManifest, getMangaDexTitle, searchMangaDex } from "./mangadex.js";
+import { findMangaDexByAniList, getMangaDexManifest, getMangaDexTitle } from "./mangadex.js";
 
 const mangaDexId = z.string().uuid();
 
@@ -22,10 +22,13 @@ export const appRouter = router({
   }),
 
   mangaDex: router({
-    search: publicProcedure.input(z.object({ query: z.string().trim().min(2).max(100) })).query(({ input }) => searchMangaDex(input.query)),
     title: publicProcedure.input(z.object({ id: mangaDexId })).query(({ input }) => getMangaDexTitle(input.id)),
-    chapters: publicProcedure.input(z.object({ id: mangaDexId })).query(({ input }) => getMangaDexChapters(input.id)),
     manifest: publicProcedure.input(z.object({ chapterId: mangaDexId, quality: z.enum(["data", "data-saver"]) })).query(({ input }) => getMangaDexManifest(input.chapterId, input.quality)),
+    findByAniList: publicProcedure.input(z.object({
+      anilistId: z.number().int().positive(),
+      titles: z.array(z.string().trim().min(1).max(200)).min(1).max(8),
+      year: z.number().int().nullable().optional(),
+    })).query(({ input }) => findMangaDexByAniList(input)),
   }),
 
 });

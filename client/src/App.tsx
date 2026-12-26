@@ -11,7 +11,7 @@ import Home from "./pages/Home";
 import MangaArchivePage from "./pages/MangaArchive";
 import MangaDetailPage from "./pages/MangaDetail";
 import MangaFavoritesPage from "./pages/MangaFavorites";
-import MangaDexReaderPage from "./pages/MangaDexReader";
+import MangaReadPage from "./pages/MangaRead";
 import LibraryPage from "./pages/Library";
 import WatchlistPage from "./pages/Watchlist";
 import VectorEnginePage from "./pages/VectorEngine";
@@ -27,7 +27,7 @@ function Router() {
       <Route path={"/collection"} component={AnimeCollectionPage} />
       <Route path={"/anime/:id"} component={AnimeDetailPage} />
       <Route path={"/manga/favorites"} component={MangaFavoritesPage} />
-      <Route path={"/reader"} component={MangaDexReaderPage} />
+      <Route path={"/manga/:id/read"} component={MangaReadPage} />
       <Route path={"/manga/:id"} component={MangaDetailPage} />
       <Route path={"/manga"} component={MangaArchivePage} />
       <Route path={"/library"} component={LibraryPage} />

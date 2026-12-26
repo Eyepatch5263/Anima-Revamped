@@ -1,6 +1,5 @@
 export const MANGADEX_READING_PROGRESS_STORAGE_KEY = "anima:mangadex-reading-progress:v1";
 export const MANGADEX_READING_PROGRESS_CHANGE_EVENT = "anima:mangadex-reading-progress-change";
-const MANGADEX_UUID_PATTERN = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 export type StorageLike = Pick<Storage, "getItem" | "setItem">;
 
@@ -8,6 +7,7 @@ export type MangaDexReadingProgressDetails = {
   title?: string;
   chapterLabel?: string;
   coverUrl?: string;
+  anilistId?: number;
 };
 
 export type MangaDexReadingProgress = MangaDexReadingProgressDetails & {
@@ -43,6 +43,7 @@ function normaliseProgressEntry(value: unknown): MangaDexReadingProgress | null 
   const title = typeof record.title === "string" && record.title.trim() ? record.title.trim() : undefined;
   const chapterLabel = typeof record.chapterLabel === "string" && record.chapterLabel.trim() ? record.chapterLabel.trim() : undefined;
   const coverUrl = typeof record.coverUrl === "string" && record.coverUrl.trim() ? record.coverUrl.trim() : undefined;
+  const anilistId = typeof record.anilistId === "number" && Number.isInteger(record.anilistId) && record.anilistId > 0 ? record.anilistId : undefined;
 
   return {
     chapterId: record.chapterId,
@@ -50,6 +51,7 @@ function normaliseProgressEntry(value: unknown): MangaDexReadingProgress | null 
     ...(title ? { title } : {}),
     ...(chapterLabel ? { chapterLabel } : {}),
     ...(coverUrl ? { coverUrl } : {}),
+    ...(anilistId ? { anilistId } : {}),
   };
 }
 
@@ -99,11 +101,6 @@ export function resolveMangaDexLastReadChapter<T extends { id: string }>(chapter
   return savedChapterId && chapters.some((chapter) => chapter.id === savedChapterId) ? savedChapterId : chapters[0].id;
 }
 
-export function getMangaDexTitleIdFromSearch(search: string): string | null {
-  const titleId = new URLSearchParams(search).get("title");
-  return titleId && MANGADEX_UUID_PATTERN.test(titleId) ? titleId : null;
-}
-
 export function saveMangaDexLastReadChapter(mangaId: string, chapterId: string, details: MangaDexReadingProgressDetails = {}, storage?: StorageLike | null): boolean {
   if (!mangaId || !chapterId) return false;
   const target = resolveStorage(storage);
@@ -119,6 +116,7 @@ export function saveMangaDexLastReadChapter(mangaId: string, chapterId: string, 
       ...(details.title ? { title: details.title.trim() } : {}),
       ...(details.chapterLabel ? { chapterLabel: details.chapterLabel.trim() } : {}),
       ...(details.coverUrl ? { coverUrl: details.coverUrl.trim() } : {}),
+      ...(typeof details.anilistId === "number" && Number.isInteger(details.anilistId) && details.anilistId > 0 ? { anilistId: details.anilistId } : {}),
     };
     target.setItem(MANGADEX_READING_PROGRESS_STORAGE_KEY, JSON.stringify(progress));
     if (typeof window !== "undefined") window.dispatchEvent(new Event(MANGADEX_READING_PROGRESS_CHANGE_EVENT));

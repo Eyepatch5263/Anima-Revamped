@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { getMangaDexChapters, normalizeChapter, normalizeManga, preferredTitle, sortChapters } from "./mangadex";
+import { findMangaDexByAniList, getMangaDexChapters, normalizeChapter, normalizeManga, preferredTitle, scoreMangaDexMatch, sortChapters } from "./mangadex";
 
 describe("MangaDex normalization", () => {
   it("selects a readable title and resolves an included cover record", () => {
@@ -34,6 +34,40 @@ describe("MangaDex normalization", () => {
       expect(calls).toHaveLength(2);
       expect(calls[0]).toContain("offset=0");
       expect(calls[1]).toContain("offset=1");
+    } finally {
+      globalThis.fetch = originalFetch;
+    }
+  });
+
+  it("prefers exact AniList link matches and falls back to title/year matching", async () => {
+    const exactLink = { id: "md-exact", attributes: { title: { en: "Different Title" }, links: { al: "105398" }, year: 2018 } };
+    const titleMatch = { id: "md-title", attributes: { title: { en: "Solo Leveling" }, year: 2018 } };
+    const unrelated = { id: "md-other", attributes: { title: { en: "Cooking Master" }, year: 2018 } };
+
+    expect(scoreMangaDexMatch(exactLink, 105398, ["Solo Leveling"], 2018)).toBe(10_000);
+    expect(scoreMangaDexMatch(titleMatch, 105398, ["Solo Leveling"], 2018)).toBe(580);
+    expect(scoreMangaDexMatch(unrelated, 105398, ["Solo Leveling"], 2018)).toBe(0);
+
+    const originalFetch = globalThis.fetch;
+    globalThis.fetch = (async (input: string | URL | Request) => {
+      const url = new URL(String(input));
+      if (url.pathname === "/manga") {
+        return new Response(JSON.stringify({ result: "ok", data: [unrelated, titleMatch, exactLink] }), { status: 200, headers: { "Content-Type": "application/json" } });
+      }
+      if (url.pathname === "/manga/md-exact/feed") {
+        return new Response(JSON.stringify({
+          result: "ok",
+          data: [{ id: "ch-1", attributes: { chapter: "1", pages: 12, translatedLanguage: "en" } }],
+          total: 1,
+        }), { status: 200, headers: { "Content-Type": "application/json" } });
+      }
+      return new Response(JSON.stringify({ result: "ok", data: [], total: 0 }), { status: 200, headers: { "Content-Type": "application/json" } });
+    }) as typeof globalThis.fetch;
+
+    try {
+      const result = await findMangaDexByAniList({ anilistId: 105398, titles: ["Solo Leveling"], year: 2018 });
+      expect(result.match?.id).toBe("md-exact");
+      expect(result.chapters.map((chapter) => chapter.chapter)).toEqual(["1"]);
     } finally {
       globalThis.fetch = originalFetch;
     }

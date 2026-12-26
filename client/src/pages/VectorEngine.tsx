@@ -133,7 +133,6 @@ export default function VectorEnginePage() {
           <Link href="/" className="detail-back">Editorial index</Link>
           <Link href="/discover" className="detail-back">Discover</Link>
           <Link href="/manga" className="detail-back">Manga</Link>
-          <Link href="/reader" className="detail-back">Reader</Link>
           <Link href="/library" className="detail-back"><Bookmark size={16} /> My library</Link>
         </div>
       </header>

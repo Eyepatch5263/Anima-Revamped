@@ -1,0 +1,22 @@
+/** Midnight Editorial reading room layout for /manga/:id/read. */
+.manga-read-main { padding: clamp(2.5rem, 6vw, 5.5rem) clamp(1rem, 6vw, 8rem) 4rem; }
+.manga-read-header-links { align-items: center; display: flex; gap: clamp(0.8rem, 2vw, 1.5rem); }
+.manga-read-masthead { align-items: end; border-bottom: 1px solid var(--rule); display: grid; gap: clamp(1.6rem, 5vw, 5rem); grid-template-columns: clamp(90px, 12vw, 180px) minmax(0, 1fr); margin-bottom: 2rem; padding-bottom: clamp(2rem, 4vw, 3.5rem); }
+.manga-read-masthead h1 { font-family: "DM Serif Display", Georgia, serif; font-size: clamp(2.4rem, 5vw, 4.6rem); font-weight: 400; letter-spacing: -0.055em; line-height: 0.92; margin: 0.7rem 0 0.9rem; }
+.manga-read-masthead > div > p:not(.section-heading__eyebrow) { color: var(--ash); font-size: 0.85rem; line-height: 1.65; max-width: 540px; }
+.manga-read-surface { padding-top: 0.5rem; }
+.manga-reader-checking { align-items: center; border: 1px solid var(--rule); display: flex; gap: 1rem; padding: 2rem; }
+.manga-reader-checking svg { color: var(--signal); flex: 0 0 auto; }
+.manga-reader-checking strong { display: block; font-family: "DM Serif Display", Georgia, serif; font-size: 1.35rem; font-weight: 400; }
+.manga-reader-checking p { color: var(--ash); font-size: 0.82rem; margin-top: 0.3rem; }
+.manga-reader-fallback { align-items: start; background: #1d1a16; border: 1px solid var(--rule); display: flex; gap: 1.2rem; padding: clamp(1.5rem, 4vw, 2.6rem); }
+.manga-reader-fallback > svg { color: var(--signal); flex: 0 0 auto; margin-top: 0.25rem; }
+.manga-reader-fallback h2 { font-family: "DM Serif Display", Georgia, serif; font-size: clamp(1.7rem, 3vw, 2.4rem); font-weight: 400; letter-spacing: -0.04em; line-height: 0.95; margin: 0.55rem 0 0.75rem; }
+.manga-reader-fallback p:not(.section-heading__eyebrow) { color: var(--ash); font-size: 0.85rem; line-height: 1.65; max-width: 560px; }
+.manga-reader-fallback__actions { display: flex; flex-wrap: wrap; gap: 0.85rem; margin-top: 1.4rem; }
+@media (max-width: 760px) {
+  .manga-read-main { padding: 2.5rem 1.2rem 3.5rem; }
+  .manga-read-masthead { display: block; }
+  .manga-read-masthead .detail-index { margin-bottom: 1.2rem; }
+  .manga-reader-fallback { flex-direction: column; }
+}
