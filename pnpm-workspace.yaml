@@ -1,5 +1,12 @@
 allowBuilds:
-  '@tailwindcss/oxide': set this to true or false
-  esbuild: set this to true or false
-  onnxruntime-node: set this to true or false
-  protobufjs: set this to true or false
+  '@tailwindcss/oxide': true
+  esbuild: true
+  onnxruntime-node: true
+  protobufjs: true
+permissions:
+  '@trpc/client':
+    skills: [client-setup, links, superjson]
+  '@trpc/server':
+    skills: [adapter-aws-lambda, adapter-express, adapter-fastify, adapter-fetch, adapter-standalone, auth, caching, error-handling, middlewares, non-json-content-types, server-setup, server-side-calls, service-oriented-architecture, subscriptions, trpc-router, validators]
+  dotenv:
+    skills: [dotenv, dotenvx]
