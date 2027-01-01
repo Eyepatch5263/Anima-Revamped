@@ -5,7 +5,8 @@
 import { useCallback, useEffect, useState } from "react";
 import type { Anime } from "./useTrendingAnime";
 
-export type CollectionKey = "seasonal" | "upcoming" | "popular" | "top";
+export type HomeCollectionKey = "seasonal" | "upcoming" | "popular" | "top";
+export type CollectionKey = "trending" | HomeCollectionKey;
 export type ArchiveSeason = "WINTER" | "SPRING" | "SUMMER" | "FALL";
 export type ArchiveStatus = "RELEASING" | "FINISHED" | "NOT_YET_RELEASED";
 export type ArchiveFormat = "TV" | "TV_SHORT" | "MOVIE" | "SPECIAL" | "OVA" | "ONA";
@@ -13,12 +14,13 @@ export type ArchiveFilters = { search?: string; genre?: string; year?: number; s
 
 type AniListPageInfo = { currentPage?: number; lastPage?: number; hasNextPage?: boolean };
 type CollectionResponse = { data?: { Page?: { media?: Anime[]; pageInfo?: AniListPageInfo } }; errors?: Array<{ message?: string }> };
-type HomeCollectionResponse = { data?: Partial<Record<CollectionKey, { media?: Anime[] }>>; errors?: Array<{ message?: string }> };
+type HomeCollectionResponse = { data?: Partial<Record<HomeCollectionKey, { media?: Anime[] }>>; errors?: Array<{ message?: string }> };
 
 export type CollectionDefinition = { key: CollectionKey; eyebrow: string; title: string; description: string; railLabel: string };
 export type CollectionPreviewState = { anime: Anime[]; isLoading: boolean; error: string | null; retry: () => void };
 
 export const COLLECTIONS: Record<CollectionKey, CollectionDefinition> = {
+  trending: { key: "trending", eyebrow: "The live edit", title: "Trending now.", description: "What everyone is moving toward right now, ranked by the current AniList conversation.", railLabel: "The live signal" },
   seasonal: { key: "seasonal", eyebrow: "The current season", title: "Popular this season.", description: "The titles carrying the present moment, sorted by the audience following them right now.", railLabel: "Seasonal signal" },
   upcoming: { key: "upcoming", eyebrow: "The next horizon", title: "Upcoming next season.", description: "The early signals gathering before the next season begins.", railLabel: "On the horizon" },
   popular: { key: "popular", eyebrow: "The long conversation", title: "All-time popular.", description: "The stories that have kept finding their audience long after the weekly conversation moved on.", railLabel: "Enduring signal" },
@@ -53,7 +55,7 @@ function archiveRequest(key: CollectionKey, page: number, perPage: number, filte
   const defaultStatus: ArchiveStatus | undefined = key === "upcoming" ? "NOT_YET_RELEASED" : undefined;
   const variables: Record<string, unknown> = { page, perPage };
   const definitions = ["$page: Int!", "$perPage: Int!"];
-  const args = ["type: ANIME", "isAdult: false", `sort: ${key === "top" ? "SCORE_DESC" : "POPULARITY_DESC"}`];
+  const args = ["type: ANIME", "isAdult: false", `sort: ${key === "top" ? "SCORE_DESC" : key === "trending" ? "TRENDING_DESC" : "POPULARITY_DESC"}`];
   const add = (name: string, type: string, argument: string, value: unknown) => { if (value === undefined || value === "") return; definitions.push(`$${name}: ${type}`); args.push(`${argument}: $${name}`); variables[name] = value; };
   add("search", "String", "search", filters.search?.trim());
   add("genre", "String", "genre", filters.genre);
@@ -79,10 +81,10 @@ export function useAnimeCollection(key: CollectionKey, perPage = 6) {
 }
 
 export function useHomepageCollections(perPage = 6) {
-  const [anime, setAnime] = useState<Record<CollectionKey, Anime[]>>({ seasonal: [], upcoming: [], popular: [], top: [] });
+  const [anime, setAnime] = useState<Record<HomeCollectionKey, Anime[]>>({ seasonal: [], upcoming: [], popular: [], top: [] });
   const [isLoading, setIsLoading] = useState(true); const [error, setError] = useState<string | null>(null);
   const load = useCallback(async (signal?: AbortSignal) => { setIsLoading(true); setError(null); try { const now = new Date(); const upcoming = nextSeason(now); const payload = await request(HOME_COLLECTION_QUERY, { perPage, currentSeason: seasonFor(now.getUTCMonth()), currentYear: now.getUTCFullYear(), nextSeason: upcoming.season, nextYear: upcoming.year }, signal) as HomeCollectionResponse; if (payload.errors?.length) throw new Error(payload.errors[0]?.message || "AniList could not return these collections."); setAnime({ seasonal: payload.data?.seasonal?.media || [], upcoming: payload.data?.upcoming?.media || [], popular: payload.data?.popular?.media || [], top: payload.data?.top?.media || [] }); } catch (caught) { if (caught instanceof DOMException && caught.name === "AbortError") return; setError(caught instanceof Error ? caught.message : "These collection signals are temporarily unavailable."); } finally { if (!signal?.aborted) setIsLoading(false); } }, [perPage]);
   useEffect(() => { const controller = new AbortController(); void load(controller.signal); return () => controller.abort(); }, [load]);
-  const state = (key: CollectionKey): CollectionPreviewState => ({ anime: anime[key], isLoading, error, retry: () => void load() });
+  const state = (key: HomeCollectionKey): CollectionPreviewState => ({ anime: anime[key], isLoading, error, retry: () => void load() });
   return { seasonal: state("seasonal"), upcoming: state("upcoming"), popular: state("popular"), top: state("top") };
 }

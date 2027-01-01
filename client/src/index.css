@@ -706,23 +706,24 @@
   .masthead-art img, .masthead-signal-svg { display: block; height: 100%; object-fit: cover; transition: transform 500ms cubic-bezier(0.23, 1, 0.32, 1); width: 100%; }
   .masthead-art:hover img, .masthead-art:hover .masthead-signal-svg { transform: scale(1.02); }
   .masthead-signal-path { animation: signalFlow 16s linear infinite; }
-  .masthead-signal-pulse { animation: signalBeacon 3.4s ease-in-out infinite; transform-origin: 136px 250px; }
+  .masthead-signal-pulse { animation: signalBeacon 3.4s ease-in-out infinite; transform-origin: 148px 250px; }
   @keyframes signalFlow { to { stroke-dashoffset: -120; } }
   @keyframes signalBeacon { 0%, 100% { opacity: 0.75; transform: scale(1); } 50% { opacity: 0.2; transform: scale(1.45); } }
   @media (prefers-reduced-motion: reduce) { .masthead-signal-path, .masthead-signal-pulse { animation: none; } }
-  .masthead-art__veil { background: linear-gradient(0deg, rgb(17 16 13 / 80%), transparent 50%); inset: 0; position: absolute; }
-  .masthead-art__badge { align-items: center; background: rgb(241 67 55 / 90%); bottom: 1rem; color: #1b110e; display: flex; gap: 0.6rem; left: 1rem; padding: 0.35rem 0.75rem; position: absolute; }
-  .masthead-art__badge span { font-family: "DM Serif Display", Georgia, serif; font-size: 1rem; letter-spacing: -0.05em; }
-  .masthead-art__badge b { font-size: 0.52rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; }
+  .masthead-art__veil { background: linear-gradient(0deg, rgb(17 16 13 / 65%), transparent 45%); inset: 0; pointer-events: none; position: absolute; }
 
   .masthead-copy h2 { font-family: "DM Serif Display", Georgia, serif; font-size: clamp(2.5rem, 4.5vw, 4.8rem); font-weight: 400; letter-spacing: -0.06em; line-height: 0.92; margin: 0.75rem 0 1rem; }
   .masthead-copy h2 em { color: #e9dfd4; font-style: italic; }
-  .masthead-copy > p:not(.section-heading__eyebrow) { color: #bdb4a8; font-size: 0.88rem; line-height: 1.7; max-width: 440px; }
-  .masthead-quick-links { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.8rem; }
-  .masthead-quick-links a { align-items: center; background: #201e1a; border: 1px solid var(--rule); color: #ded5c9; display: inline-flex; font-size: 0.65rem; font-weight: 700; gap: 0.5rem; letter-spacing: 0.08em; padding: 0.45rem 0.85rem; text-decoration: none; text-transform: uppercase; transition: all 180ms ease; }
-  .masthead-quick-links a span { color: var(--signal); font-family: "DM Serif Display", Georgia, serif; font-size: 0.85rem; }
-  .masthead-quick-links a:hover { background: var(--signal); border-color: var(--signal); color: #1b110e; }
-  .masthead-quick-links a:hover span { color: #1b110e; }
+  .masthead-copy > p:not(.section-heading__eyebrow) { color: #bdb4a8; font-size: 0.88rem; line-height: 1.7; max-width: 460px; }
+  .masthead-archive-ledger { border-top: 1px solid var(--rule); margin-top: 1.9rem; }
+  .masthead-ledger-row { align-items: center; border-bottom: 1px solid var(--rule); color: var(--paper); display: grid; gap: 1rem; grid-template-columns: 36px minmax(0, 1fr) auto; padding: 0.85rem 0.35rem; text-decoration: none; transition: background 180ms cubic-bezier(0.23, 1, 0.32, 1), padding-left 180ms cubic-bezier(0.23, 1, 0.32, 1), border-color 180ms ease; }
+  .masthead-ledger-row__num { color: var(--signal); font-family: "DM Serif Display", Georgia, serif; font-size: 1.25rem; letter-spacing: -0.04em; line-height: 1; }
+  .masthead-ledger-row__copy { align-items: baseline; display: flex; flex-wrap: wrap; gap: 0.35rem 0.85rem; min-width: 0; }
+  .masthead-ledger-row__copy strong { font-family: "DM Serif Display", Georgia, serif; font-size: 1.25rem; font-weight: 400; letter-spacing: -0.025em; line-height: 1; }
+  .masthead-ledger-row__copy span { color: #9c9388; font-size: 0.74rem; line-height: 1.4; }
+  .masthead-ledger-row__arrow { color: #8c8379; flex: 0 0 auto; transition: color 180ms ease, transform 180ms cubic-bezier(0.23, 1, 0.32, 1); }
+  .masthead-ledger-row:hover, .masthead-ledger-row:focus-visible { background: rgb(241 238 231 / 4%); border-bottom-color: rgb(241 67 55 / 45%); padding-left: 0.7rem; }
+  .masthead-ledger-row:hover .masthead-ledger-row__arrow, .masthead-ledger-row:focus-visible .masthead-ledger-row__arrow { color: var(--signal); transform: translate(2px, -2px); }
   .discovery-rail { display: grid; gap: clamp(1.5rem, 4vw, 5rem); grid-template-columns: clamp(92px, 12vw, 200px) minmax(0, 1fr); padding: clamp(3.8rem, 7vw, 6.5rem) 0; }
   .discovery-rail + .discovery-rail { border-top: 1px solid var(--rule); }
   .discovery-rail__index { border-top: 1px solid var(--rule); color: #b7afa4; padding-top: 0.8rem; }

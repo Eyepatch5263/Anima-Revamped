@@ -449,10 +449,7 @@ export default function Home() {
                 <p className="section-heading__eyebrow">The live edit</p>
                 <h2 id="trending-title">What everyone is<br /><em>moving toward.</em></h2>
               </div>
-              <div className="section-heading__note">
-                <span><Check size={14} /> refreshes from AniList</span>
-                <p>Ranked by the current conversation, not a frozen archive.</p>
-              </div>
+              <Link href="/collection/trending" className="text-button">View all <ArrowUpRight size={17} /></Link>
             </div>
 
             {error ? (
@@ -482,20 +479,27 @@ export default function Home() {
             <div className="masthead-art">
               <ArchiveSignalVector />
               <div className="masthead-art__veil" />
-              <div className="masthead-art__badge">
-                <span>04—07</span>
-                <b>FOUR ARCHIVES</b>
-              </div>
             </div>
             <div className="masthead-copy">
               <p className="section-heading__eyebrow">Four more ways in</p>
               <h2>Follow a different<br /><em>kind of signal.</em></h2>
-              <p>Four curated titles to begin with. Each archive opens into the complete living index when you are ready for deeper discovery.</p>
-              <div className="masthead-quick-links">
-                <a href="#seasonal"><span>04</span> Seasonal</a>
-                <a href="#upcoming"><span>05</span> Upcoming</a>
-                <a href="#popular"><span>06</span> Popular</a>
-                <a href="#top"><span>07</span> Top rated</a>
+              <p>Four curated entry points into the living AniList index. Jump to a shelf below or open any archive in full.</p>
+              <div className="masthead-archive-ledger" role="list">
+                {[
+                  { num: "04", href: "#seasonal", title: "Seasonal", note: "Carrying the present broadcast moment" },
+                  { num: "05", href: "#upcoming", title: "Upcoming", note: "Early signals on the next horizon" },
+                  { num: "06", href: "#popular", title: "Popular", note: "Enduring stories still in circulation" },
+                  { num: "07", href: "#top", title: "Top rated", note: "The highest-scored canon in the index" },
+                ].map((entry) => (
+                  <a key={entry.num} href={entry.href} className="masthead-ledger-row" role="listitem">
+                    <span className="masthead-ledger-row__num">{entry.num}</span>
+                    <div className="masthead-ledger-row__copy">
+                      <strong>{entry.title}</strong>
+                      <span>{entry.note}</span>
+                    </div>
+                    <ArrowUpRight size={16} className="masthead-ledger-row__arrow" />
+                  </a>
+                ))}
               </div>
             </div>
           </div>
